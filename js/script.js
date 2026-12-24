@@ -1,5 +1,5 @@
 /* =========================================================
-   CADEIRANTE MAROMBA - THE LOST ARCHIVE - script.js
+   ELISEU. - THE LOST ARCHIVE - script.js
    "Nada é interface. Tudo é objeto."
 ========================================================= */
 
@@ -123,7 +123,7 @@ const LEGAL = {
     pt: `
       <h2>Política de Privacidade</h2>
       <span class="legal-updated">Última atualização: 2026</span>
-      <p>Este site é o portfólio pessoal de Eliseu (Cadeirante Maromba), editor de vídeo autônomo. Esta página explica, de forma direta, quais dados são coletados por aqui e para que servem.</p>
+      <p>Este site é o portfólio pessoal de Eliseu, editor de vídeo autônomo. Esta página explica, de forma direta, quais dados são coletados por aqui e para que servem.</p>
       <h3>Quais dados eu coleto</h3>
       <p>Só o que você mesmo digita no formulário de briefing: nome, canal ou marca (opcional), e-mail, telefone/WhatsApp (opcional) e a descrição do projeto.</p>
       <h3>Para que uso esses dados</h3>
@@ -142,7 +142,7 @@ const LEGAL = {
     en: `
       <h2>Privacy Policy</h2>
       <span class="legal-updated">Last updated: 2026</span>
-      <p>This site is the personal portfolio of Eliseu (Cadeirante Maromba), an independent video editor. This page explains, plainly, what data is collected here and why.</p>
+      <p>This site is the personal portfolio of Eliseu, an independent video editor. This page explains, plainly, what data is collected here and why.</p>
       <h3>What data I collect</h3>
       <p>Only what you type into the briefing form yourself: name, channel or brand (optional), email, phone/WhatsApp (optional), and the project description.</p>
       <h3>What I use it for</h3>
@@ -163,7 +163,7 @@ const LEGAL = {
     pt: `
       <h2>Termos de Uso</h2>
       <span class="legal-updated">Última atualização: 2026</span>
-      <p>Este site é o portfólio pessoal de Eliseu (Cadeirante Maromba), com o objetivo de apresentar trabalhos de edição de vídeo e motion design, e receber pedidos de orçamento.</p>
+      <p>Este site é o portfólio pessoal de Eliseu, com o objetivo de apresentar trabalhos de edição de vídeo e motion design, e receber pedidos de orçamento.</p>
       <h3>Propriedade dos conteúdos</h3>
       <p>Os vídeos, artes e textos exibidos aqui pertencem a Eliseu ou aos respectivos clientes que autorizaram a exibição como parte do portfólio. Não é permitido copiar, redistribuir ou reutilizar esse material sem autorização prévia.</p>
       <h3>Sobre o formulário de briefing</h3>
@@ -180,7 +180,7 @@ const LEGAL = {
     en: `
       <h2>Terms of Use</h2>
       <span class="legal-updated">Last updated: 2026</span>
-      <p>This site is the personal portfolio of Eliseu (Cadeirante Maromba), showcasing video editing and motion design work and collecting quote requests.</p>
+      <p>This site is the personal portfolio of Eliseu, showcasing video editing and motion design work and collecting quote requests.</p>
       <h3>Content ownership</h3>
       <p>The videos, art, and text shown here belong to Eliseu or to the respective clients who authorized their display as part of the portfolio. Copying, redistributing, or reusing this material without prior authorization is not allowed.</p>
       <h3>About the briefing form</h3>
@@ -209,30 +209,30 @@ const translations = {
     "hero.hint":"insira a fita<br>pra assistir ↙",
     "hero.tapetag":"assista! →",
     "hero.cta":"Protocolar um briefing →",
-    "port.eyebrow":"REF: CM-01 · INVENTÁRIO DE MÍDIAS","port.title":"Trabalhos selecionados",
+    "port.eyebrow":"REF: EL-01 · INVENTÁRIO DE MÍDIAS","port.title":"Trabalhos selecionados",
     "port.sub":"Cada item foi catalogado. Toque para reproduzir.",
     "port.motion":"Caixa A · Motion","port.long":"Caixa B · Longos","port.shorts":"Caixa C · Shorts",
     "port.sub.explicativo":"Explicativo","port.sub.gameplay":"Gameplay",
     "port.featured":"PEÇA CENTRAL DO ACERVO","port.featuredhint":"produção própria · clique para assistir","port.mtipo":"TIPO","port.mtipoval":"Documentário autoral","port.mano":"ANO","port.mdur":"DURAÇÃO","port.mrole":"FUNÇÃO","port.mroleval":"Direção e edição",
-    "thumb.eyebrow":"REF: CM-02 · IMPRESSÕES E ARTES","thumb.title":"Thumbnails & Artes","thumb.sub":"Cada arte é pensada para converter o scroll em clique.",
-    "cs.eyebrow":"REF: CM-CS · ESTUDO DE CASO",
+    "thumb.eyebrow":"REF: EL-02 · IMPRESSÕES E ARTES","thumb.title":"Thumbnails & Artes","thumb.sub":"Cada arte é pensada para converter o scroll em clique.",
+    "cs.eyebrow":"REF: EL-CS · ESTUDO DE CASO",
     "cs.title":"Do roteiro à tela",
     "cs.sub":"Cinco trechos da abertura que constroem o clima antes do primeiro corte duro. Documentário completo para o canal de Amin Wake.",
     "cs.meta":"CLIENTE: <b>Amin Wake</b> · ENTREGA: <b>2026</b> · FORMATO: <b>16:9</b>",
     "cs.watchfull":"Assistir completo →",
-    "cs.reveyebrow":"REF: CM-CS-R · REAÇÕES DO PÚBLICO",
+    "cs.reveyebrow":"REF: EL-CS-R · REAÇÕES DO PÚBLICO",
     "cs.err":"não foi possível carregar este clipe. Confira o arquivo em /videos",
     "cs.channelname":"Canal: Amin Wake",
     "cs.channelstats":"236 mil inscritos · 16.901.375 visualizações",
-    "wf.eyebrow":"REF: CM-03 · PROVA DE PROCESSO","wf.title":"Do bruto ao luxo","wf.play":"Reproduzir","wf.raw":"BRUTO","wf.edit":"EDITADO",
+    "wf.eyebrow":"REF: EL-03 · PROVA DE PROCESSO","wf.title":"Do bruto ao luxo","wf.play":"Reproduzir","wf.raw":"BRUTO","wf.edit":"EDITADO",
     "wf.mod":"mod: 11/2025 · reexportado 2x · 16:9 · H.264",
     "wf.cap":"O segredo não está no corte. Está na <strong>intenção.</strong>",
-    "proc.eyebrow":"REF: CM-04 · PROTOCOLO DE PRODUÇÃO","proc.title":"Como trabalharemos juntos?","proc.sub":"Do primeiro \"oi\" até o arquivo na sua mão.","proc.stamp":"Protocolo padrão",
+    "proc.eyebrow":"REF: EL-04 · PROTOCOLO DE PRODUÇÃO","proc.title":"Como trabalharemos juntos?","proc.sub":"Do primeiro \"oi\" até o arquivo na sua mão.","proc.stamp":"Protocolo padrão",
     "proc.s1.t":"Briefing","proc.s1.d":"Você me conta sua ideia e o que quer transmitir. Quanto mais eu entender do seu canal, melhor o corte final.",
     "proc.s2.t":"Edição","proc.s2.d":"Mergulho no material bruto. Cada corte, cada música e cada efeito marcam sua presença.",
     "proc.s3.t":"Revisão","proc.s3.d":"Você assiste, aponta o que quer ajustar, e eu faço acontecer.",
     "proc.s4.t":"Entrega","proc.s4.d":"Arquivo em alta qualidade, saindo direto do forno. Pronto pra postar, pronto pra crescer.",
-    "sv.eyebrow":"REF: CM-05 · GAVETA DE PROJETOS","sv.title":"Serviços","sv.sub":"Quatro pastas. Escolha a que faz sentido para o seu canal agora.",
+    "sv.eyebrow":"REF: EL-05 · GAVETA DE PROJETOS","sv.title":"Serviços","sv.sub":"Quatro pastas. Escolha a que faz sentido para o seu canal agora.",
     "sv.badge":"MAIS PEDIDO","sv.cta":"ABRIR PROJETO →",
     "sv.foot1":"GAVETA 02 · 4 PASTAS CATALOGADAS","sv.foot2":"ÚLTIMA ATUALIZAÇÃO: 2026",
     "sv.a.t":"Vídeos Longos","sv.a.d":"Para quem precisa que o público fique até o final: vlogs, podcasts, gameplays, documentários.","sv.a.props":"TIPO: Projeto Premiere · PRAZO: até 10 dias úteis",
@@ -243,14 +243,14 @@ const translations = {
     "sv.c.l1":"Edição dinâmica e impactante","sv.c.l2":"Cortes sincronizados com a música","sv.c.l3":"Legendas estilizadas","sv.c.l4":"Formato 9:16 otimizado",
     "sv.d.t":"Motion + Thumb","sv.d.d":"A identidade visual do seu canal. Intros, encerramento, overlays e thumbnails que fazem o algoritmo parar de rolar.","sv.d.props":"TIPO: After Effects + PSD · ENTREGA: editáveis",
     "sv.d.l1":"Intro animada sob medida","sv.d.l2":"Outro de encerramento","sv.d.l3":"Lower thirds e overlays","sv.d.l4":"Thumbnail pensada para converter",
-    "test.eyebrow":"REF: CM-06 · CORRESPONDÊNCIA RECEBIDA","test.title":"O que dizem sobre mim","test.stamp":"Arquivada","test.caseHint":"Ver estudo de caso completo →",
+    "test.eyebrow":"REF: EL-06 · CORRESPONDÊNCIA RECEBIDA","test.title":"O que dizem sobre mim","test.stamp":"Arquivada","test.caseHint":"Ver estudo de caso completo →",
     "test.a.s":"edição + sprites","test.b.s":"edição do iceberg","test.c.s":"vídeos do canal",
     "test.a":"Quando vi o nível da edição, não pensei duas vezes antes de entrar em contato. Ele fez uma edição elogiada por muitos, e ainda desenhou os sprites do meu personagem e a thumbnail. Grande trabalho!",
     "test.b":"Pô, a edição tá muito boa, mano. Não é um assunto que eu curto, não sou muito fã de Analog Horror, mas o vídeo ficou mó bom. A qualidade tá muito boa. Parabéns!",
     "test.c":"Precisava de alguém que entendesse de jogos e soubesse editar com energia. O primeiro vídeo que postei no canal passou de 851 mil views, e a edição foi muito elogiada.",
     "test.d.s":"documentário completo",
     "test.d":"Se você busca trabalhar com alguém profissional, esse é o cara! De longe a melhor experiência que tive com um editor. O trabalho superou demais as minhas expectativas 🔥",
-    "about.eyebrow":"REF: CM-07 · FICHA DO ACERVO",
+    "about.eyebrow":"REF: EL-07 · FICHA DO ACERVO",
     "note.title":"lembrete","note.1":"tratar do gado","note.2":"responder cliente","note.3":"renderizar episódio 8","note.5":"comprar sal mineral",
     "boot.warn":"⚠ AVISO: este acervo contém edições com efeitos visuais intensos, flashes e movimento. Se você tem sensibilidade a isso, desative as animações no botão <b>◐</b> no topo da tela.",
     "a11y.motion":"Animações e efeitos","a11y.note":"Desativa fades, tremidas e movimento em todo o site.","a11y.warn":"Este acervo contém edições com <b>flashes, movimento e efeitos visuais intensos</b>. Se você tem sensibilidade a isso ou epilepsia fotossensível, desative as animações abaixo.",
@@ -258,18 +258,18 @@ const translations = {
     "port.count":"ACERVO EM EXPANSÃO · <b>DEZENAS DE ITENS</b> CATALOGADOS · 3 CAIXAS ABERTAS",
     "sv.dead":"projetos antigos, testes e versões que ficaram pelo caminho. guardados, mas fora de catálogo.","sv.deadstamp":"Arquivado",
     "about.k1":"Responsável","about.k2":"Especialidade","about.v2":"Narrativas e edição cinematográfica","about.k3":"Base","about.v3":"Interior de SP, Brasil","about.k4":"Arquivo iniciado","about.k5":"Estado","about.v5":"Em atividade","about.k6":"Última atualização","about.v6":"Hoje",
-    "fa.title":"Arquivo Cadeirante Maromba","fa.sub":"Um acervo pessoal de vídeos, artes e documentos de produção. Ainda em expansão. O visitante recebeu autorização temporária para explorar.",
+    "fa.title":"Arquivo eliseu.","fa.sub":"Um acervo pessoal de vídeos, artes e documentos de produção. Ainda em expansão. O visitante recebeu autorização temporária para explorar.",
     "fa.l1":"Estado do acervo","fa.v1":"EM ATIVIDADE","fa.l2":"Iniciado em","fa.l3":"Caixas de mídia abertas","fa.l4":"Documentado","fa.v4":"ANOS DE TRABALHO","fa.l5":"Última atualização",
     "about.title":"Sou editor. Sou designer.<br>Mas antes de tudo, sou <span class=\"signal-txt\">criador.</span>",
     "about.note":"qualidade &gt; quantidade.<br>sempre.",
-    "about.f1":"NOME: <b>Eliseu (\"Cadeirante Maromba\")</b>","about.f2":"FUNÇÃO: <b>Editor & Documentarista</b>","about.f3":"BASE: <b>Interior de SP, Brasil</b>","about.f4":"STATUS: <b>Em atividade</b>",
-    "about.p1":"Meu nome é Eliseu, mas provavelmente você me conhece como Cadeirante Maromba.",
+    "about.f1":"NOME: <b>Eliseu</b>","about.f2":"FUNÇÃO: <b>Editor & Documentarista</b>","about.f3":"BASE: <b>Interior de SP, Brasil</b>","about.f4":"STATUS: <b>Em atividade</b>",
+    "about.p1":"Meu nome é Eliseu, e é com ele que assino tudo o que crio.",
     "about.p2":"Eu edito vídeos porque gosto de descobrir o que faz uma história funcionar. Um corte no momento certo, uma trilha que entra alguns segundos depois, um silêncio bem colocado… são esses detalhes que fazem alguém continuar assistindo.",
     "about.p3":"Cresci consumindo muito conteúdo na internet, documentários e jogos, e é daí que vem meu maior defeito e minha maior qualidade: eu sou EXTREMAMENTE crítico. Não aguento vídeo genérico. Corte sem intenção, trilha jogada de qualquer jeito, thumbnail preguiçosa… isso realmente me incomoda.",
     "about.p4":"Quando pego um projeto, meu objetivo não é simplesmente terminar a edição. É fazer com que ela pareça inevitável, como se cada escolha tivesse exatamente um motivo para existir.",
     "about.quote":"“Você cria. Eu cuido do resto.”",
     "about.st1":"PARCERIAS","about.st2":"ALCANÇADOS","about.st3":"DE CUIDADO",
-    "faq.eyebrow":"REF: CM-08 · MANUAL DO CLIENTE","faq.title":"Perguntas frequentes","faq.page":"PÁGINA 07",
+    "faq.eyebrow":"REF: EL-08 · MANUAL DO CLIENTE","faq.title":"Perguntas frequentes","faq.page":"PÁGINA 07",
     "faq.q1":"Como funciona a cobrança?","faq.a1":"A cobrança é feita por <strong>valor fixo por projeto</strong>, combinado no briefing. Para projetos maiores, também trabalho por hora editada.",
     "faq.q2":"Qual é o prazo de entrega?","faq.a2":"Vídeos longos saem em até <strong>3 a 10 dias úteis</strong> após o recebimento do material. Shorts e Reels em até <strong>4 dias úteis</strong>. Motion e identidade combinamos no briefing. Artes, thumbnails e sprites de 4 a 14 dias após a confirmação do pagamento.",
     "faq.q3":"Quantas revisões estão incluídas?","faq.a3":"São <strong>3 rodadas de revisão</strong> incluídas. Se precisar de mais, resolvemos juntos. O objetivo é você ficar 100% satisfeito.",
@@ -277,7 +277,7 @@ const translations = {
     "faq.q5":"Em quais formatos você entrega?","faq.a5":"<strong>MP4 (H.264/H.265)</strong> na proporção certa pra cada plataforma: 16:9 no YouTube, 9:16 no Shorts/Reels/TikTok. Formato diferente? É só pedir.",
     "faq.q6":"Como envio o material?","faq.a6":"Prefiro receber via <strong>Google Drive ou WeTransfer</strong>. Manda o link com tudo (gravações, áudios, referências) e eu começo assim que a entrada for confirmada.",
     "faq.q7":"E se eu cancelar o projeto?","faq.a7":"<strong>Antes do início:</strong> reembolso integral. <strong>Depois do início, antes da 1ª prévia:</strong> 50% de reembolso. <strong>Depois da 1ª prévia:</strong> sem reembolso. O trabalho já foi feito.",
-    "ct.eyebrow":"REF: CM-09 · NOVO BRIEFING","ct.title":"Pronto para adicionar um projeto ao NOSSO arquivo?",
+    "ct.eyebrow":"REF: EL-09 · NOVO BRIEFING","ct.title":"Pronto para adicionar um projeto ao NOSSO arquivo?",
     "ct.sub":"Preencha o briefing ao lado. Ele entra direto na fila do acervo, respondo em até 24h.",
     "ct.wpp":"WhatsApp","ct.mail":"E-mail","ct.avail":"Arquivo aberto para novos projetos",
     "ct.discordCopied":"copiado! ✓",
@@ -307,30 +307,30 @@ const translations = {
     "hero.hint":"insert the tape<br>to watch ↙",
     "hero.tapetag":"watch! →",
     "hero.cta":"File a briefing →",
-    "port.eyebrow":"REF: CM-01 · MEDIA INVENTORY","port.title":"Selected work",
+    "port.eyebrow":"REF: EL-01 · MEDIA INVENTORY","port.title":"Selected work",
     "port.sub":"Every item has been catalogued. Tap to play.",
     "port.motion":"Box A · Motion","port.long":"Box B · Long-form","port.shorts":"Box C · Shorts",
     "port.sub.explicativo":"Explainer","port.sub.gameplay":"Gameplay",
     "port.featured":"CENTERPIECE OF THE ARCHIVE","port.featuredhint":"own production · click to watch","port.mtipo":"TYPE","port.mtipoval":"Authorial documentary","port.mano":"YEAR","port.mdur":"LENGTH","port.mrole":"ROLE","port.mroleval":"Direction and editing",
-    "thumb.eyebrow":"REF: CM-02 · PRINTS & ART","thumb.title":"Thumbnails & Art","thumb.sub":"Every thumbnail is built to turn a scroll into a click.",
-    "cs.eyebrow":"REF: CM-CS · CASE STUDY",
+    "thumb.eyebrow":"REF: EL-02 · PRINTS & ART","thumb.title":"Thumbnails & Art","thumb.sub":"Every thumbnail is built to turn a scroll into a click.",
+    "cs.eyebrow":"REF: EL-CS · CASE STUDY",
     "cs.title":"From script to screen",
     "cs.sub":"Five moments from the opening that build the mood before the first hard cut. A full documentary made for Amin Wake's channel.",
     "cs.meta":"CLIENT: <b>Amin Wake</b> · DELIVERY: <b>2026</b> · FORMAT: <b>16:9</b>",
     "cs.watchfull":"Watch the full video →",
-    "cs.reveyebrow":"REF: CM-CS-R · AUDIENCE REACTIONS",
+    "cs.reveyebrow":"REF: EL-CS-R · AUDIENCE REACTIONS",
     "cs.err":"couldn't load this clip. Check the file in /videos",
     "cs.channelname":"Channel: Amin Wake",
     "cs.channelstats":"236K subscribers · 16,901,375 views",
-    "wf.eyebrow":"REF: CM-03 · PROCESS PROOF","wf.title":"From raw to polished","wf.play":"Play","wf.raw":"RAW","wf.edit":"EDITED",
+    "wf.eyebrow":"REF: EL-03 · PROCESS PROOF","wf.title":"From raw to polished","wf.play":"Play","wf.raw":"RAW","wf.edit":"EDITED",
     "wf.mod":"mod: 11/2025 · re-exported 2x · 16:9 · H.264",
     "wf.cap":"The secret isn't in the cut. It's in the <strong>intention.</strong>",
-    "proc.eyebrow":"REF: CM-04 · PRODUCTION PROTOCOL","proc.title":"How we'll work together?","proc.sub":"From the first message to the final file in your hands.","proc.stamp":"Protocolo padrão",
+    "proc.eyebrow":"REF: EL-04 · PRODUCTION PROTOCOL","proc.title":"How we'll work together?","proc.sub":"From the first message to the final file in your hands.","proc.stamp":"Protocolo padrão",
     "proc.s1.t":"Briefing","proc.s1.d":"You tell me your idea and what you want to say. The more I understand your channel, the better the final cut.",
     "proc.s2.t":"Editing","proc.s2.d":"I dive into the raw footage. Every cut, track and effect carries your presence.",
     "proc.s3.t":"Review","proc.s3.d":"You watch, point out what to adjust, and I make it happen.",
     "proc.s4.t":"Delivery","proc.s4.d":"High-quality file, hot off the press. Ready to post, ready to grow.",
-    "sv.eyebrow":"REF: CM-05 · PROJECT DRAWER","sv.title":"Services","sv.sub":"Four folders. Pick the one that makes sense for your channel right now.",
+    "sv.eyebrow":"REF: EL-05 · PROJECT DRAWER","sv.title":"Services","sv.sub":"Four folders. Pick the one that makes sense for your channel right now.",
     "sv.badge":"MOST REQUESTED","sv.cta":"OPEN PROJECT →",
     "sv.foot1":"DRAWER 02 · 4 FOLDERS CATALOGUED","sv.foot2":"LAST UPDATE: 2026",
     "sv.a.t":"Long Videos","sv.a.d":"For creators who need their audience to stay until the end: vlogs, podcasts, gameplays, documentaries.","sv.a.props":"TYPE: Premiere project · TURNAROUND: up to 10 business days",
@@ -341,14 +341,14 @@ const translations = {
     "sv.c.l1":"Dynamic, impactful editing","sv.c.l2":"Cuts synced to the music","sv.c.l3":"Styled subtitles","sv.c.l4":"Optimized 9:16 format",
     "sv.d.t":"Motion + Thumb","sv.d.d":"Your channel's visual identity. Intros, outros, overlays and thumbnails that make the algorithm stop scrolling.","sv.d.props":"TYPE: After Effects + PSD · DELIVERY: editable files",
     "sv.d.l1":"Custom animated intro","sv.d.l2":"End screen / outro","sv.d.l3":"Lower thirds and overlays","sv.d.l4":"Click-optimized thumbnail",
-    "test.eyebrow":"REF: CM-06 · RECEIVED CORRESPONDENCE","test.title":"What they say about me","test.stamp":"Arquivada","test.caseHint":"See the full case study →",
+    "test.eyebrow":"REF: EL-06 · RECEIVED CORRESPONDENCE","test.title":"What they say about me","test.stamp":"Arquivada","test.caseHint":"See the full case study →",
     "test.a.s":"editing + sprites","test.b.s":"iceberg editing","test.c.s":"channel videos",
     "test.a":"When I saw the editing quality, I didn't think twice before reaching out. The edit got praised by a lot of people, and he also designed my character sprites and thumbnail. Great work!",
     "test.b":"Man, the editing is really good. It's not a topic I'm into, I'm not much of an Analog Horror fan, but the video turned out great. The quality is really good. Congrats!",
     "test.c":"I needed someone who understood games and could edit with energy. The first video I posted on the channel passed 851K views, and the edit was highly praised.",
     "test.d.s":"full documentary",
     "test.d":"If you're looking to work with a professional, this is the guy! By far the best experience I've had with an editor. The work went way beyond my expectations 🔥",
-    "about.eyebrow":"REF: CM-07 · OPERATOR FILE",
+    "about.eyebrow":"REF: EL-07 · OPERATOR FILE",
     "note.title":"reminder","note.1":"tend to the cattle","note.2":"reply to client","note.3":"render episode 8","note.5":"buy mineral salt",
     "boot.warn":"⚠ WARNING: this archive contains edits with intense visual effects, flashes and motion. If you're sensitive to these, disable animations using the <b>◐</b> button at the top of the screen.",
     "a11y.motion":"Animations and effects","a11y.note":"Disables fades, jitter and motion across the whole site.","a11y.warn":"This archive contains edits with <b>flashes, motion and intense visual effects</b>. If you're sensitive to these or have photosensitive epilepsy, turn off animations below.",
@@ -356,18 +356,18 @@ const translations = {
     "port.count":"ARCHIVE EXPANDING · <b>DOZENS OF ITEMS</b> CATALOGUED · 3 BOXES OPEN",
     "sv.dead":"old projects, tests and versions that fell by the wayside. kept, but off the catalog.","sv.deadstamp":"Arquivado",
     "about.k1":"Responsible","about.k2":"Specialty","about.v2":"Narrative and cinematic editing","about.k3":"Base","about.v3":"São Paulo countryside, Brazil","about.k4":"Archive started","about.k5":"Status","about.v5":"Active","about.k6":"Last updated","about.v6":"Today",
-    "fa.title":"Cadeirante Maromba Archive","fa.sub":"A personal archive of videos, art and production documents. Still expanding. The visitor was granted temporary authorization to explore.",
+    "fa.title":"eliseu. Archive","fa.sub":"A personal archive of videos, art and production documents. Still expanding. The visitor was granted temporary authorization to explore.",
     "fa.l1":"Archive status","fa.v1":"ACTIVE","fa.l2":"Started in","fa.l3":"Open media boxes","fa.l4":"Documented","fa.v4":"YEARS OF WORK","fa.l5":"Last updated",
     "about.title":"I'm an editor. A designer.<br>But above all, I'm a <span class=\"signal-txt\">creator.</span>",
     "about.note":"quality &gt; quantity.<br>always.",
-    "about.f1":"NAME: <b>Eliseu (\"Cadeirante Maromba\")</b>","about.f2":"ROLE: <b>Editor & Documentary Maker</b>","about.f3":"BASE: <b>São Paulo countryside, Brazil</b>","about.f4":"STATUS: <b>Active</b>",
-    "about.p1":"My name is Eliseu, but you probably know me as Cadeirante Maromba.",
+    "about.f1":"NAME: <b>Eliseu</b>","about.f2":"ROLE: <b>Editor & Documentary Maker</b>","about.f3":"BASE: <b>São Paulo countryside, Brazil</b>","about.f4":"STATUS: <b>Active</b>",
+    "about.p1":"My name is Eliseu, and that is the name I sign my work with.",
     "about.p2":"I edit videos because I like figuring out what makes a story work. A cut at the right moment, a track that comes in a few seconds late, a well-placed silence… those are the details that make someone keep watching.",
     "about.p3":"I grew up consuming a lot of content online, documentaries and games, and that's where my biggest flaw and my biggest quality come from: I'm EXTREMELY critical. I can't stand generic videos. Cuts with no intention, music thrown in carelessly, lazy thumbnails… that genuinely bothers me.",
     "about.p4":"When I take on a project, my goal isn't just to finish the edit. It's to make it feel inevitable, as if every choice had exactly one reason to exist.",
     "about.quote":"“You create. I handle the rest.”",
     "about.st1":"PARTNERSHIPS","about.st2":"REACHED","about.st3":"OF CARE",
-    "faq.eyebrow":"REF: CM-08 · CLIENT MANUAL","faq.title":"Frequently asked questions","faq.page":"PAGE 07",
+    "faq.eyebrow":"REF: EL-08 · CLIENT MANUAL","faq.title":"Frequently asked questions","faq.page":"PAGE 07",
     "faq.q1":"How does pricing work?","faq.a1":"Pricing is a <strong>fixed rate per project</strong>, agreed on during the briefing. For larger projects I can also work hourly.",
     "faq.q2":"What's the turnaround time?","faq.a2":"Long videos ship in <strong>3 to 10 business days</strong> after I receive the footage. Shorts and Reels within <strong>4 business days</strong>. Motion and identity projects depend on the briefing. Art, thumbnails and sprites take 4 to 14 days after payment is confirmed.",
     "faq.q3":"How many revisions are included?","faq.a3":"<strong>3 revision rounds</strong> are included. Need more? We'll sort it out together. The goal is for you to be 100% happy.",
@@ -375,7 +375,7 @@ const translations = {
     "faq.q5":"What formats do you deliver in?","faq.a5":"<strong>MP4 (H.264/H.265)</strong> in the right ratio for each platform: 16:9 for YouTube, 9:16 for Shorts/Reels/TikTok. Need something else? Just ask.",
     "faq.q6":"How do I send you the footage?","faq.a6":"I prefer <strong>Google Drive or WeTransfer</strong>. Send the link with everything and I'll start once the deposit is confirmed.",
     "faq.q7":"What if I cancel the project?","faq.a7":"<strong>Before start:</strong> full refund. <strong>After start, before the first preview:</strong> 50% refund. <strong>After the first preview:</strong> no refund. The work has already been done.",
-    "ct.eyebrow":"REF: CM-09 · NEW BRIEFING","ct.title":"Ready to add a project to OUR archive?",
+    "ct.eyebrow":"REF: EL-09 · NEW BRIEFING","ct.title":"Ready to add a project to OUR archive?",
     "ct.sub":"Fill in the briefing. It goes straight into the archive queue, I reply within 24h.",
     "ct.wpp":"WhatsApp","ct.mail":"E-mail","ct.avail":"Archive open for new projects",
     "ct.discordCopied":"copied! ✓",
@@ -409,7 +409,7 @@ function renderArchive(){
   const gm = document.querySelector('#cat-motion .vgrid');
   const featured = `
     <div class="rec-featured" id="recFeatured">
-      <div class="rf-tag"><span class="rf-band">CM-DESTAQUE</span><span class="rf-fn">INTRO_DOCUMENTARIO_ANJ.mov</span><span class="rf-seal" data-i18n="port.featured">PEÇA CENTRAL DO ACERVO</span></div>
+      <div class="rf-tag"><span class="rf-band">EL-DESTAQUE</span><span class="rf-fn">INTRO_DOCUMENTARIO_ANJ.mov</span><span class="rf-seal" data-i18n="port.featured">PEÇA CENTRAL DO ACERVO</span></div>
       <div class="rf-frame">
         <video muted loop controls playsinline preload="none" id="rfVideo"><source data-src="videos/introDocumentarioANJ_destaque.mp4" type="video/mp4"></video>
         <div class="vhs-fx" aria-hidden="true"></div>
@@ -423,7 +423,7 @@ function renderArchive(){
       </div>
     </div>`;
   gm.innerHTML = featured + ARCHIVE.motion.map((it,i)=>{
-    const no = 'CM-01' + String(i+1).padStart(2,'0');
+    const no = 'EL-01' + String(i+1).padStart(2,'0');
     return `<div class="rec h16 halftone">
       <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st ${ST_CLASS[it.status]}">${it.status}</span></div>
       <div class="frame"><video muted loop controls playsinline class="lazy" preload="none"><source data-src="videos/${it.f}" type="video/mp4"></video><div class="vhs-fx" aria-hidden="true"></div></div>
@@ -434,7 +434,7 @@ function renderArchive(){
   /* Caixa B - longos (YouTube), com sub-abas Explicativo / Gameplay */
   const gl = document.querySelector('#cat-longos .vgrid');
   gl.innerHTML = ARCHIVE.longos.map((it,i)=>{
-    const no = 'CM-02' + String(i+1).padStart(2,'0');
+    const no = 'EL-02' + String(i+1).padStart(2,'0');
     return `<div class="rec h16 yt halftone" data-vid="${it.yt}" data-sub="${it.cat}">
       <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st pub">PUBLICADO</span></div>
       <div class="frame"><img loading="lazy" alt="Vídeo do YouTube"><div class="ytp"><span></span></div></div>
@@ -445,7 +445,7 @@ function renderArchive(){
   /* Caixa C - shorts (9:16, locais ou YouTube Shorts) */
   const gs = document.querySelector('#cat-shorts .vgrid');
   gs.innerHTML = ARCHIVE.shorts.map((it,i)=>{
-    const no = 'CM-04' + String(i+1).padStart(2,'0');
+    const no = 'EL-04' + String(i+1).padStart(2,'0');
     if(it.yt){
       return `<div class="rec v916 yt halftone" data-vid="${it.yt}">
         <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st pub">PUBLICADO</span></div>
@@ -721,7 +721,7 @@ function initBoot(){
   document.getElementById('visId').textContent = id;
   document.getElementById('visDate').textContent = `${dd}/${mm}/${d.getFullYear()}`;
   const briefNo = document.getElementById('briefNo');
-  if(briefNo) briefNo.textContent = 'CM-' + id;
+  if(briefNo) briefNo.textContent = 'EL-' + id;
   setTimeout(()=>document.getElementById('boot').classList.add('hide'), 1700);
 }
 
@@ -729,11 +729,11 @@ function initBoot(){
 function initChrome(){
   const tbSection = document.getElementById('tbSection');
   const sections = [
-    {id:'inicio', label:'CM-00 · MESA'},
-    {id:'trabalhos', label:'CM-01 · INVENTÁRIO'},
-    {id:'servicos', label:'CM-05 · GAVETA'},
-    {id:'sobre', label:'CM-07 · FICHA'},
-    {id:'contato', label:'CM-09 · BRIEFING'}
+    {id:'inicio', label:'EL-00 · MESA'},
+    {id:'trabalhos', label:'EL-01 · INVENTÁRIO'},
+    {id:'servicos', label:'EL-05 · GAVETA'},
+    {id:'sobre', label:'EL-07 · FICHA'},
+    {id:'contato', label:'EL-09 · BRIEFING'}
   ];
   let ticking = false;
   function onScroll(){
@@ -1074,7 +1074,7 @@ function initForm(){
     const firstName = nomeRaw ? nomeRaw.split(' ')[0] : (currentLang==='pt' ? 'você' : 'you');
     const servico = (data.get('servico') || '').toString().trim();
     const briefNoEl = document.getElementById('briefNo');
-    const protoNo = briefNoEl ? briefNoEl.textContent : 'CM-0000';
+    const protoNo = briefNoEl ? briefNoEl.textContent : 'EL-0000';
 
     try{
       const res = await fetch(form.action, {
@@ -1303,5 +1303,5 @@ document.addEventListener('DOMContentLoaded', ()=>{
   initCaseModal();                /* popup do estudo de caso - Amin Wake */
   initReveal();
 
-  console.log('%cARQUIVO CADEIRANTE MAROMBA%c\nvocê abriu o console. curioso do jeito certo.\nREF: CM-2026 · acesso registrado.', 'font-family:monospace;font-size:14px;font-weight:bold;color:#E13327', 'font-family:monospace;color:#6b6154');
+  console.log('%cARQUIVO ELISEU.%c\nvocê abriu o console. curioso do jeito certo.\nREF: EL-2026 · acesso registrado.', 'font-family:monospace;font-size:14px;font-weight:bold;color:#002DEC', 'font-family:monospace;color:#6b6154');
 });
