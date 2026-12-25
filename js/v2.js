@@ -28,7 +28,7 @@
   const list=$('.faq-list');
   if(list){
     const w=document.createElement('div'); w.className='msn';
-    w.innerHTML='<div class="msn-bar"><span>eliseu. (online)</span><em aria-hidden="true">_□×</em></div><div class="msn-main"><div class="msn-side"><img src="img/cadeirante_confuso.png" alt=""><p class="on">● online</p><button type="button">Chamar atenção</button></div><div class="msn-log" role="log" aria-live="polite"></div></div>';
+    w.innerHTML='<div class="msn-bar"><span>eliseu. (online)</span><em aria-hidden="true">_□×</em></div><div class="msn-main"><div class="msn-side"><img src="img/cadeirante_confuso.webp" alt=""><p class="on">● online</p><button type="button">Chamar atenção</button></div><div class="msn-log" role="log" aria-live="polite"></div></div>';
     list.before(w); w.appendChild(list);
     const log=w.querySelector('.msn-log');
     const say=(cls,html)=>{const m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;log.appendChild(m);log.scrollTo({top:log.scrollHeight,behavior:still()?'auto':'smooth'});return m;};

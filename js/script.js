@@ -113,8 +113,8 @@ const REVIEW_FEATURED = {
    volta a girar sozinho de onde parou.
 ========================================================= */
 const TESTIMONIALS = [
-  {photo:'img/caioxapoProfile.png',   name:'caioxapo',  handle:'@caioxapo',  subjectKey:'test.a.s', bodyKey:'test.a', foot:'12 mil views no 2º vídeo',                        year:'2025'},
-  {photo:'img/rapositoProfile.jpg',   name:'Raposito',  handle:'@Raposito',  subjectKey:'test.b.s', bodyKey:'test.b', foot:'235 mil inscritos · jul/2026',                     year:'2025'},
+  {photo:'img/caioxapoProfile.webp',   name:'caioxapo',  handle:'@caioxapo',  subjectKey:'test.a.s', bodyKey:'test.a', foot:'12 mil views no 2º vídeo',                        year:'2025'},
+  {photo:'img/rapositoProfile.webp',   name:'Raposito',  handle:'@Raposito',  subjectKey:'test.b.s', bodyKey:'test.b', foot:'235 mil inscritos · jul/2026',                     year:'2025'},
   {photo:'img/aminAvatar.jpg',        name:'Amin Wake', handle:'@aminwake',  subjectKey:'test.d.s', bodyKey:'test.d', foot:'documentário completo',  year:'2026', caseStudy:'amin'},
   {photo:'img/vonGustoProfile.jpeg',  name:'Von Gusto', handle:'@v0ngusto',  subjectKey:'test.c.s', bodyKey:'test.c', foot:'851 mil views · 1º vídeo do canal',                year:'2025'}
 ];
@@ -412,7 +412,16 @@ const translations = {
 const DISCORD_USER = 'cadeirantemaromba';
 let currentLang = localStorage.getItem('cm-lang') || 'pt';
 
-/* ---------- RENDER DO INVENTÁRIO ---------- */
+/* ---------- RENDER DO INVENTÁRIO ----------
+   Vídeo novo: além de videos/NOME.mp4, gere a prévia videos/previa/NOME.mp4 e a
+   capa img/previa/NOME.webp (espaços viram "_"). Sem a prévia, use so:true no item
+   e o cartão toca o original. */
+function lazyVideo(f, so){
+  const n = f.replace(/\.mp4$/,'').replace(/ /g,'_');
+  return so
+    ? `<video muted loop controls playsinline class="lazy" preload="none"><source data-src="videos/${f}" type="video/mp4"></video>`
+    : `<video muted loop controls playsinline class="lazy" preload="none" poster="img/previa/${n}.webp"><source data-src="videos/previa/${n}.mp4" data-full="videos/${f}" type="video/mp4"></video>`;
+}
 /* k = chave de tradução do rótulo · vk = chave de tradução do valor (opcional) */
 function metaCell(k,v,vk){ return v ? `<span><i data-i18n="${k}"></i>: <b${vk?` data-i18n="${vk}"`:''}>${v}</b></span>` : ''; }
 const VALUE_KEY = {'Acervo pessoal':'inv.pessoal', 'Particular':'inv.particular'};
@@ -426,7 +435,7 @@ function renderArchive(){
     <div class="rec-featured" id="recFeatured">
       <div class="rf-tag"><span class="rf-band">EL-DESTAQUE</span><span class="rf-fn">INTRO_DOCUMENTARIO_ANJ.mov</span><span class="rf-seal" data-i18n="port.featured">PEÇA CENTRAL DO ACERVO</span></div>
       <div class="rf-frame">
-        <video muted loop controls playsinline preload="none" id="rfVideo"><source data-src="videos/introDocumentarioANJ_destaque.mp4" type="video/mp4"></video>
+        <video muted loop controls playsinline preload="none" id="rfVideo" poster="img/previa/destaque.webp"><source data-src="videos/introDocumentarioANJ_destaque.mp4" type="video/mp4"></video>
         <div class="vhs-fx" aria-hidden="true"></div>
         <div class="rf-cover" id="rfCover"><button class="rf-play" aria-label="Reproduzir"><span>▶</span></button><span class="rf-hint" data-i18n="port.featuredhint">produção própria · clique para assistir</span></div>
       </div>
@@ -441,7 +450,7 @@ function renderArchive(){
     const no = 'EL-01' + String(i+1).padStart(2,'0');
     return `<div class="rec h16 halftone">
       <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st arc">${it.dur}</span></div>
-      <div class="frame"><video muted loop controls playsinline class="lazy" preload="none"><source data-src="videos/${it.f}" type="video/mp4"></video><div class="vhs-fx" aria-hidden="true"></div></div>
+      <div class="frame">${lazyVideo(it.f, it.so)}<div class="vhs-fx" aria-hidden="true"></div></div>
       <div class="rec-meta">${originCell(it)}${metaCell('inv.formato','16:9')}</div>
     </div>`;
   }).join('');
@@ -470,7 +479,7 @@ function renderArchive(){
     }
     return `<div class="rec v916 halftone">
       <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st arc">${it.dur}</span></div>
-      <div class="frame"><video muted loop controls playsinline class="lazy" preload="none"><source data-src="videos/${it.f}" type="video/mp4"></video><div class="vhs-fx" aria-hidden="true"></div></div>
+      <div class="frame">${lazyVideo(it.f, it.so)}<div class="vhs-fx" aria-hidden="true"></div></div>
       <div class="rec-meta">${originCell(it)}${metaCell('inv.formato','9:16')}</div>
     </div>`;
   }).join('');
@@ -865,15 +874,26 @@ function initCrt(){
 }
 
 /* ---------- LAZY VIDEO ---------- */
-function loadLazy(container){
-  (container||document).querySelectorAll('.lazy').forEach(video=>{
-    video.querySelectorAll('source[data-src]').forEach(s=>{
-      if(!s.getAttribute('src')) s.setAttribute('src', s.getAttribute('data-src'));
-    });
-    /* sem autoplay, mostra pelo menos o primeiro quadro em vez de uma tela preta */
-    if(!motionOK()) video.preload = 'metadata';
-    if(video.readyState===0) video.load();
-  });
+/* carrega UM vídeo, e só quando ele entra na tela */
+function loadVideo(video){
+  const s = video.querySelector('source[data-src]');
+  if(!s || s.getAttribute('src')) return;
+  s.setAttribute('src', s.getAttribute('data-src'));
+  video.load();
+}
+/* o cartão mostra uma prévia leve; ao ligar o som ou abrir em tela cheia,
+   entra o arquivo original no mesmo ponto */
+function upgradeVideo(video){
+  const s = video.querySelector('source[data-full]');
+  if(!s) return;
+  const t = video.currentTime, playing = !video.paused;
+  s.setAttribute('src', s.getAttribute('data-full'));
+  s.removeAttribute('data-full');
+  video.load();
+  video.addEventListener('loadedmetadata', ()=>{
+    video.currentTime = t;
+    if(playing) video.play().catch(()=>{});
+  }, {once:true});
 }
 function initFeatured(){
   const video = document.getElementById('rfVideo');
@@ -902,7 +922,6 @@ function initPortfolio(){
       btn.classList.add('active');
       const target = document.getElementById('cat-'+cat);
       target.classList.add('active');
-      loadLazy(target);
     });
   });
 }
@@ -932,7 +951,7 @@ function initVideoObserver(){
       const v = entry.target;
       if(entry.isIntersecting){
         onScreen.add(v);
-        loadLazy(v.closest('.cat')||v.parentElement);
+        loadVideo(v);
         if(motionOK()) v.play().catch(()=>{});
       }
       else { onScreen.delete(v); v.pause(); }
@@ -942,6 +961,8 @@ function initVideoObserver(){
   document.addEventListener('cm-motion', e=>{ if(e.detail) onScreen.forEach(v=>v.play().catch(()=>{})); });
   document.querySelectorAll('.lazy').forEach(v=>{
     io.observe(v);
+    v.addEventListener('volumechange', ()=>{ if(!v.muted) upgradeVideo(v); });
+    v.addEventListener('fullscreenchange', ()=>{ if(document.fullscreenElement === v) upgradeVideo(v); });
     const frame = v.closest('.frame');
     if(frame){
       v.addEventListener('playing', ()=>frame.classList.add('playing'));
@@ -1313,8 +1334,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
   if(imgModalEl) imgModalEl.addEventListener('click', function(e){ if(e.target===this) closeModal(); });
   const langBtnEl = document.getElementById('langBtn');
   if(langBtnEl) langBtnEl.addEventListener('click', toggleLang);
-  const activeCat = document.querySelector('.cat.active');
-  if(activeCat) loadLazy(activeCat);
 
   initA11y();
   initBoot();
