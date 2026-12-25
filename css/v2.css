@@ -125,7 +125,7 @@
 .brief{margin-top:26px;border:0;border-radius:22px;overflow:hidden;background:rgba(26,20,15,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--cream);box-shadow:0 30px 60px rgba(40,22,6,.45)}
 .brief[hidden]{display:none!important}
 .brief-head{display:flex;justify-content:space-between;padding:14px 24px;border-bottom:1px solid rgba(255,241,228,.18);font-family:var(--mono);font-size:.62rem;letter-spacing:2px;color:var(--cream)}
-.rec{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:8px;animation:blink 1.4s steps(2) infinite}
+.rec-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:8px;animation:blink 1.4s steps(2) infinite}
 .brief .brief-body{padding:22px 24px}
 .ml{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 10px;font-size:1.12rem;line-height:2;margin-bottom:18px}
 .brief .ml input,.brief textarea{font-family:var(--hand);font-size:1.5rem;color:#FFB27A;background:transparent;border:0;border-bottom:2px solid rgba(255,241,228,.35);border-radius:0;outline:0;padding:0 4px;min-width:0;transition:border-color .2s}
