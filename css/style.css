@@ -231,9 +231,17 @@ section[id], #main{scroll-margin-top:64px}
 .acard-warn{font-family:var(--mono);font-size:.56rem;line-height:1.6;color:var(--signal);background:#fff3f0;border:1px solid var(--signal);padding:8px 10px;margin-top:12px;letter-spacing:.2px}
 .acard-warn b{font-size:.8rem;vertical-align:-1px}
 /* MODO SEM MOVIMENTO - ativado pela classe no html */
-html.no-motion *{animation:none!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+html.no-motion{scroll-behavior:auto!important}
+html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation:none!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+/* estados finais de animações que terminam em "forwards": sem animação, vão direto pro fim */
+html.no-motion .acard .bigstamp{opacity:.9;transform:rotate(-7deg)}
+html.no-motion .bs-stamp{opacity:.92;transform:rotate(-6deg)}
+html.no-motion .minidv.inserted{opacity:0;pointer-events:none}
+/* GIF animado não obedece CSS: troca pelo quadro parado */
+html.no-motion .workflow{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.22) 70%,rgba(0,0,0,.38)),url('../img/windows7_parado.jpg') center 65%/cover no-repeat}
+html.no-motion .wf-modal::before{background-image:url('../img/windows7_parado.jpg')}
+html.no-motion .about{background:linear-gradient(180deg,var(--paper) 0%,rgba(237,228,211,.55) 30%,rgba(237,228,211,.88) 60%,var(--paper) 100%),url('../img/windows7_parado.jpg') center 30%/cover no-repeat}
 html.no-motion .reveal{opacity:1!important;transform:none!important}
-html.no-motion #turb feTurbulence,html.no-motion #turb feDisplacementMap{display:none}
 @media(max-width:860px){.tb-mid{display:none}}
 
 /* =========================================================

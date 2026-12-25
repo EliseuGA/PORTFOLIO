@@ -4,9 +4,15 @@
 ========================================================= */
 
 /* aplica preferência de movimento imediatamente, evitando "piscar" animação */
-if(localStorage.getItem('cm-motion') === 'off'){
-  document.documentElement.classList.add('no-motion');
+/* escolha do botão > preferência do sistema (prefers-reduced-motion) */
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
+function motionWanted(){
+  const saved = localStorage.getItem('cm-motion');
+  return saved ? saved !== 'off' : !REDUCED.matches;
 }
+/* estado atual, lido por tudo que se move via JavaScript */
+function motionOK(){ return !document.documentElement.classList.contains('no-motion'); }
+document.documentElement.classList.toggle('no-motion', !motionWanted());
 
 /* =========================================================
    O INVENTÁRIO - cada vídeo é um item catalogado do acervo.
@@ -253,7 +259,7 @@ const translations = {
     "about.eyebrow":"REF: CM-07 · FICHA DO ACERVO",
     "note.title":"lembrete","note.1":"tratar do gado","note.2":"responder cliente","note.3":"renderizar episódio 8","note.5":"comprar sal mineral",
     "boot.warn":"⚠ AVISO: este acervo contém edições com efeitos visuais intensos, flashes e movimento. Se você tem sensibilidade a isso, desative as animações no botão <b>◐</b> no topo da tela.",
-    "a11y.motion":"Animações e efeitos","a11y.note":"Desativa fades, tremidas e movimento em todo o site.","a11y.warn":"Este acervo contém edições com <b>flashes, movimento e efeitos visuais intensos</b>. Se você tem sensibilidade a isso ou epilepsia fotossensível, desative as animações abaixo.",
+    "a11y.motion":"Animações e efeitos","a11y.note":"Para fades, tremidas e fundos animados. Os vídeos deixam de tocar sozinhos: só tocam se você der play.","a11y.warn":"Este acervo contém edições com <b>flashes, movimento e efeitos visuais intensos</b>. Se você tem sensibilidade a isso ou epilepsia fotossensível, desative as animações abaixo.",
     "hero.warn":"NÃO REMOVER",
     "port.count":"ACERVO EM EXPANSÃO · <b>DEZENAS DE ITENS</b> CATALOGADOS · 3 CAIXAS ABERTAS",
     "sv.dead":"projetos antigos, testes e versões que ficaram pelo caminho. guardados, mas fora de catálogo.","sv.deadstamp":"Arquivado",
@@ -351,7 +357,7 @@ const translations = {
     "about.eyebrow":"REF: CM-07 · OPERATOR FILE",
     "note.title":"reminder","note.1":"tend to the cattle","note.2":"reply to client","note.3":"render episode 8","note.5":"buy mineral salt",
     "boot.warn":"⚠ WARNING: this archive contains edits with intense visual effects, flashes and motion. If you're sensitive to these, disable animations using the <b>◐</b> button at the top of the screen.",
-    "a11y.motion":"Animations and effects","a11y.note":"Disables fades, jitter and motion across the whole site.","a11y.warn":"This archive contains edits with <b>flashes, motion and intense visual effects</b>. If you're sensitive to these or have photosensitive epilepsy, turn off animations below.",
+    "a11y.motion":"Animations and effects","a11y.note":"Stops fades, jitter and animated backgrounds. Videos no longer play on their own: they only play when you press play.","a11y.warn":"This archive contains edits with <b>flashes, motion and intense visual effects</b>. If you're sensitive to these or have photosensitive epilepsy, turn off animations below.",
     "hero.warn":"DO NOT REMOVE",
     "port.count":"ARCHIVE EXPANDING · <b>DOZENS OF ITEMS</b> CATALOGUED · 3 BOXES OPEN",
     "sv.dead":"old projects, tests and versions that fell by the wayside. kept, but off the catalog.","sv.deadstamp":"Arquivado",
@@ -489,14 +495,14 @@ function initCaseStudy(){
     const caption = section.querySelector('.cs-caption');
     if(!carousel || !video) return;
 
-    function setClip(i){
+    function setClip(i, autoplay){
       const c = CASE_STUDY[i];
       frame.classList.remove('err');
       video.pause();
       video.setAttribute('poster', c.poster);
       video.querySelector('source').setAttribute('src', c.f.indexOf('/')===-1 ? 'videos/'+c.f : c.f);
       video.load();
-      video.play().catch(()=>{ video.muted = true; video.play().catch(()=>{}); });
+      if(autoplay) video.play().catch(()=>{ video.muted = true; video.play().catch(()=>{}); });
       if(caption) caption.innerHTML = `<span><b>${c.tab}</b>: ${c.desc}</span><span>${c.time}</span>`;
       carousel.querySelectorAll('.cs-clip').forEach(b => b.classList.toggle('active', +b.dataset.i === i));
     }
@@ -505,9 +511,9 @@ function initCaseStudy(){
     carousel.addEventListener('click', e=>{
       const btn = e.target.closest('.cs-clip');
       if(!btn) return;
-      setClip(+btn.dataset.i);
+      setClip(+btn.dataset.i, true); /* clique é pedido explícito: toca */
     });
-    setClip(0);
+    setClip(0, motionOK());
   });
 }
 
@@ -600,6 +606,7 @@ function initCorrCarousel(){
 
   function play(){
     stop();
+    if(!motionOK()) return;
     autoTimer = setInterval(()=> goTo(index + 1), DWELL);
   }
   function stop(){
@@ -622,6 +629,8 @@ function initCorrCarousel(){
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(layout, 150);
   });
+
+  document.addEventListener('cm-motion', e=>{ clearTimeout(resumeTimer); if(e.detail) play(); else stop(); });
 
   buildDots();
   layout();
@@ -684,9 +693,24 @@ function initA11y(){
     document.documentElement.classList.toggle('no-motion', !motionOn);
     sw.setAttribute('aria-checked', motionOn ? 'true' : 'false');
     btn.classList.toggle('active', !motionOn);
+    /* o que o CSS não alcança: filtro SVG, GIF e vídeos */
+    document.querySelectorAll('svg').forEach(s=>{ if(motionOn) s.unpauseAnimations(); else s.pauseAnimations(); });
+    document.querySelectorAll('img[data-still]').forEach(img=>{
+      if(!img.dataset.moving) img.dataset.moving = img.getAttribute('src');
+      const want = motionOn ? img.dataset.moving : img.dataset.still;
+      if(img.getAttribute('src') !== want) img.setAttribute('src', want);
+    });
+    if(!motionOn) document.querySelectorAll('video').forEach(v=>v.pause());
+    document.dispatchEvent(new CustomEvent('cm-motion', {detail: motionOn}));
   }
-  let motionOn = localStorage.getItem('cm-motion') !== 'off';
+  let motionOn = motionWanted();
   apply(motionOn);
+  /* o visitante mudou a preferência do sistema com o site aberto */
+  REDUCED.addEventListener('change', ()=>{
+    if(localStorage.getItem('cm-motion')) return;
+    motionOn = motionWanted();
+    apply(motionOn);
+  });
 
   // aparece automaticamente na primeira visita
   if(!localStorage.getItem('cm-warn-seen')){
@@ -757,7 +781,7 @@ function initChrome(){
       e.preventDefault();
       const navH = document.getElementById('taskbar').offsetHeight + 8;
       const top = target.getBoundingClientRect().top + window.scrollY - navH + 1;
-      window.scrollTo({top, behavior:'smooth'});
+      window.scrollTo({top, behavior: motionOK() ? 'smooth' : 'auto'});
     });
   });
 }
@@ -820,6 +844,8 @@ function initCrt(){
     updatePauseIcon();
   }
   pauseBtn.addEventListener('click', togglePlay);
+  video.addEventListener('play', updatePauseIcon);
+  video.addEventListener('pause', updatePauseIcon);
   screen.addEventListener('click', (e)=>{ if(isOn) togglePlay(); });
 
   vol.addEventListener('input', ()=>{
@@ -835,6 +861,8 @@ function loadLazy(container){
     video.querySelectorAll('source[data-src]').forEach(s=>{
       if(!s.getAttribute('src')) s.setAttribute('src', s.getAttribute('data-src'));
     });
+    /* sem autoplay, mostra pelo menos o primeiro quadro em vez de uma tela preta */
+    if(!motionOK()) video.preload = 'metadata';
     if(video.readyState===0) video.load();
   });
 }
@@ -889,13 +917,20 @@ function initLongSubtabs(){
 }
 
 function initVideoObserver(){
+  const onScreen = new Set();
   const io = new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       const v = entry.target;
-      if(entry.isIntersecting){ loadLazy(v.closest('.cat')||v.parentElement); v.play().catch(()=>{}); }
-      else v.pause();
+      if(entry.isIntersecting){
+        onScreen.add(v);
+        loadLazy(v.closest('.cat')||v.parentElement);
+        if(motionOK()) v.play().catch(()=>{});
+      }
+      else { onScreen.delete(v); v.pause(); }
     });
   }, {threshold:.3});
+  /* botão religado: só voltam os vídeos que estão na tela */
+  document.addEventListener('cm-motion', e=>{ if(e.detail) onScreen.forEach(v=>v.play().catch(()=>{})); });
   document.querySelectorAll('.lazy').forEach(v=>{
     io.observe(v);
     const frame = v.closest('.frame');

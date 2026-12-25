@@ -25,6 +25,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;700&family=Special+Elite&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Movimento: vale a escolha do botão; sem escolha, vale a preferência do sistema. Roda antes da primeira pintura. -->
+<script>
+(function(){var s=null;try{s=localStorage.getItem('cm-motion')}catch(e){}
+if(s==='off'||(s!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('no-motion')})();
+</script>
 <link rel="stylesheet" href="css/style.css">
 <!-- FAVICON = a fita MiniDV, ícone da marca -->
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -92,7 +97,7 @@
         <span class="a11y-label" data-i18n="a11y.motion">Animações e efeitos</span>
         <button class="a11y-switch" id="motionSwitch" role="switch" aria-checked="true"><span class="a11y-knob"></span></button>
       </div>
-      <p class="a11y-note" data-i18n="a11y.note">Desativa fades, tremidas e movimento em todo o site.</p>
+      <p class="a11y-note" data-i18n="a11y.note">Para fades, tremidas e fundos animados. Os vídeos deixam de tocar sozinhos: só tocam se você der play.</p>
     </div>
   </div>
 </header>
@@ -343,7 +348,7 @@
 
   <!-- pasta arquivada no fundo da gaveta: prova de que o acervo tem passado -->
   <div class="deadfile">
-    <img class="deadfile-mem" src="img/memCard.gif" alt="Cartão de memória arquivado" loading="lazy">
+    <img class="deadfile-mem" src="img/memCard.gif" data-still="img/memCard_parado.png" alt="Cartão de memória arquivado" loading="lazy">
     <div class="deadfile-txt"><b>_ARQUIVO_MORTO/</b>: <span data-i18n="sv.dead">projetos antigos, testes e versões que ficaram pelo caminho. guardados, mas fora de catálogo.</span></div>
     <span class="stampink" data-i18n="sv.deadstamp">Arquivado</span>
   </div>
