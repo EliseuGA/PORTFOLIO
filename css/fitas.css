@@ -47,7 +47,7 @@
 .fita-virgem .selo{background:repeating-linear-gradient(90deg,transparent 0 13px,#9fb0c8 13px 14px) 7px 0 var(--card)}
 .fita-virgem .selo-nome{grid-column:1/-1;justify-self:center;font:600 1.9rem/1 var(--hand);text-transform:none;color:var(--blue);padding-top:14px}
 
-.fita a:focus-visible .fita-3d,.fita a:active .fita-3d{transform:translateZ(28px) translateY(-6px) rotateY(-12deg);transition-duration:.2s}
+.puxada .fita-3d,.fita a:focus-visible .fita-3d,.fita a:active .fita-3d{transform:translateZ(28px) translateY(-6px) rotateY(-12deg);transition-duration:.2s}
 @media(hover:hover){.fita a:hover .fita-3d{transform:translateZ(28px) translateY(-6px) rotateY(-12deg);transition-duration:.2s}
   .fita a:hover .selo::after{transform:none}}
 .fita a:focus-visible .selo::after{transform:none}
@@ -60,7 +60,7 @@
 .vcr::before{left:26px}.vcr::after{right:26px}
 .andar-vcr .tabua{margin-top:7px}
 .vcr-boca{grid-column:1/-1;height:54px;background:#0a0908;border:2px solid #4a433b;border-radius:3px;padding:5px}
-.vcr-tampa{display:flex;align-items:center;justify-content:space-between;height:100%;background:#312c27;border-top:1px solid #5a5148;padding:0 14px;font:700 .72rem/1 var(--mono);letter-spacing:1px}
+.vcr-tampa{transform-origin:50% 0;display:flex;align-items:center;justify-content:space-between;height:100%;background:#312c27;border-top:1px solid #5a5148;padding:0 14px;font:700 .72rem/1 var(--mono);letter-spacing:1px}
 .vcr-visor{min-width:0;background:#07110f;border:2px solid #0c0a08;padding:9px 12px;color:#7fe9d2;font-family:var(--mono);text-transform:uppercase;height:62px}
 .visor-1,.visor-2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .visor-1{font-weight:700;font-size:1rem;line-height:1.35}
@@ -111,7 +111,7 @@
   .selo-pend{position:static;grid-column:3;grid-row:1/-1;transform:rotate(-5deg);margin-right:10px}
   .fita-virgem .selo{background:repeating-linear-gradient(0deg,transparent 0 13px,#9fb0c8 13px 14px) var(--card)}
   .fita-virgem .selo-nome{grid-column:2/-1;grid-row:1/-1;align-self:center;justify-self:start;font-size:1.7rem;line-height:1.3;padding:0 6px 0 0}
-  .fita a:active .fita-3d,.fita a:focus-visible .fita-3d{transform:translateX(12px)}
+  .puxada .fita-3d,.fita a:active .fita-3d,.fita a:focus-visible .fita-3d{transform:translateX(12px)}
   .fita a:focus-visible .f-frente{outline-offset:-4px}
   .andar+.andar{margin-top:30px}
   .vcr{padding:12px}
@@ -121,8 +121,15 @@
    CAPÍTULO: a fita aberta. Fundo escuro, a etiqueta como título
 ========================================================= */
 html.cap-aberto,html.cap-aberto body{overflow:hidden}
+html.cap-aberto body{padding-right:var(--barra,0)}   /* a barra de rolagem some sem empurrar a página */
 .cap{position:fixed;inset:0;z-index:1050;overflow-y:auto;overflow-x:hidden;background:var(--ink);color:var(--card);font-size:1rem}
 .cap[hidden]{display:none}
+.cap-fantasma{z-index:1055;pointer-events:none}
+/* camada por onde voam as cópias da fita e da etiqueta */
+.voo{position:fixed;inset:0;z-index:1060;pointer-events:none;overflow:hidden;perspective:900px}
+.voo .etq{transform-origin:50% 50%;margin:0}
+.voo .fita{list-style:none}
+.faixa{position:absolute;left:0;right:0;top:0;height:6vh;background:repeating-linear-gradient(0deg,#d9d0c0 0 1px,transparent 1px 4px),#8a8174;opacity:.45}
 .cap a:focus-visible,.cap button:focus-visible{outline:3px solid var(--card);outline-offset:3px}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
