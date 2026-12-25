@@ -18,55 +18,55 @@ document.documentElement.classList.toggle('no-motion', !motionWanted());
    O INVENTÁRIO - cada vídeo é um item catalogado do acervo.
    Para adicionar um projeto: copie uma linha e edite os campos.
    f = arquivo em videos/ · yt = ID do YouTube
-   status: EXPORTADO | APROVADO | ARQUIVADO | PUBLICADO | ENTREGUE
-   (os metadados abaixo são plausíveis - confira e corrija à vontade)
+   dur = duração real do arquivo · cliente e canal são opcionais
+   (canal:true = vídeo do próprio Eliseu). Só entra aqui o que for verdade:
+   campo que não existir não aparece no cartão.
 ========================================================= */
 const ARCHIVE = {
   motion: [
-    {f:'introIcebergCaioxpo_8mb.mp4',            label:'ICEBERG_INTRO.mov',   cliente:'caioxapo',       ano:'2025', peso:'7.4 GB', status:'EXPORTADO'},
-    {f:'editVonGusto.mp4',                        label:'EDIT_VONGUSTO.mov',   cliente:'Von Gusto',      ano:'2025', peso:'3.2 GB', status:'APROVADO'},
-    {f:'badboysRDR2_8mb.mp4',                     label:'BADBOYS_RDR2.mov',    cliente:'Acervo pessoal', ano:'2024', peso:'5.8 GB', status:'ARQUIVADO'},
-    {f:'introFnafDoom.mp4',                       label:'FNAF_DOOM.mov',       cliente:'caioxapo',       ano:'2025', peso:'4.1 GB', status:'EXPORTADO'},
-    {f:'cancerDeBOLA_8mb.mp4',                    label:'PROJETO_CDB.mov',     cliente:'-',              ano:'2025', peso:'6.6 GB', status:'EXPORTADO'},
-    {f:'introPoppyPlaytime_8mb.mp4',              label:'POPPY_INTRO.mov',     cliente:'caioxapo',       ano:'2025', peso:'5.0 GB', status:'APROVADO'},
-    {f:'editDarthVader_1920x1080p_8mb.mp4',       label:'VADER_EDIT.mov',      cliente:'Acervo pessoal', ano:'2024', peso:'2.9 GB', status:'ARQUIVADO'},
-    {f:'VideoLisboa FINALIZADO_8mb.mp4',          label:'LISBOA_FINAL.mov',    cliente:'Particular',     ano:'2024', peso:'9.3 GB', status:'EXPORTADO'},
-    {f:'introRVTHEREYET_8mb.mp4',                 label:'RV_THERE_YET.mov',    cliente:'RV There Yet',   ano:'2026', peso:'7.7 GB', status:'EXPORTADO'}
+    {f:'introIcebergCaioxpo_8mb.mp4', dur:'0:36',            label:'ICEBERG_INTRO.mov',   cliente:'caioxapo'},
+    {f:'editVonGusto.mp4', dur:'0:17',                        label:'EDIT_VONGUSTO.mov',   cliente:'Von Gusto'},
+    {f:'badboysRDR2_8mb.mp4', dur:'0:23',                     label:'BADBOYS_RDR2.mov',    cliente:'Acervo pessoal'},
+    {f:'introFnafDoom.mp4', dur:'0:22',                       label:'FNAF_DOOM.mov',       cliente:'caioxapo'},
+    {f:'cancerDeBOLA_8mb.mp4', dur:'0:28',                    label:'PROJETO_CDB.mov'},
+    {f:'introPoppyPlaytime_8mb.mp4', dur:'0:15',              label:'POPPY_INTRO.mov',     cliente:'caioxapo'},
+    {f:'editDarthVader_1920x1080p_8mb.mp4', dur:'0:53',       label:'VADER_EDIT.mov',      cliente:'Acervo pessoal'},
+    {f:'VideoLisboa FINALIZADO_8mb.mp4', dur:'0:21',          label:'LISBOA_FINAL.mov',    cliente:'Particular'},
+    {f:'introRVTHEREYET_8mb.mp4', dur:'0:18',                 label:'RV_THERE_YET.mov',    canal:true}
   ],
   /* cat: 'explicativo' (documentário/análise/iceberg, estilo Amin Wake e caioxapo)
            | 'gameplay' (você jogando) - usado pelas sub-abas da Caixa B */
   longos: [
-    {yt:'nnONog3UGMk', label:'DOC_ARQUIVO_02.mp4', ano:'2025', cat:'explicativo'},
-    {yt:'iGDj6OzDSZc', label:'DOC_ARQUIVO_07.mp4', ano:'2026', cat:'explicativo'},
-    {yt:'019QUG1fmro', label:'DOC_ARQUIVO_08.mp4', ano:'2026', cat:'explicativo'},
-    {yt:'1ixhxSVZtIo', label:'DOC_ARQUIVO_09.mp4', ano:'2026', cat:'explicativo'},
-    {yt:'wfXfG8ULGDY', label:'DOC_ARQUIVO_01.mp4', ano:'2025', cat:'gameplay'},
-    {yt:'2TCUJv1k6Fc', label:'DOC_ARQUIVO_03.mp4', ano:'2025', cat:'gameplay'},
-    {yt:'jed83po7YzY', label:'DOC_ARQUIVO_04.mp4', ano:'2026', cat:'gameplay'},
-    {yt:'mYKNXIumILY', label:'DOC_ARQUIVO_05.mp4', ano:'2026', cat:'gameplay'},
-    {yt:'C0plDAADgWc', label:'DOC_ARQUIVO_06.mp4', ano:'2026', cat:'gameplay'},
-    {yt:'HAG4VlghNrE', label:'DOC_ARQUIVO_10.mp4', ano:'2026', cat:'gameplay'},
-    {yt:'hrvagCX452I', label:'DOC_ARQUIVO_11.mp4', ano:'2026', cat:'gameplay'},
-    {yt:'jAbU6qjZBKM', label:'DOC_ARQUIVO_12.mp4', ano:'2026', cat:'gameplay'},
-    {yt:'rq8P4PSiKN4', label:'DOC_ARQUIVO_13.mp4', ano:'2026', cat:'explicativo'},
-    {yt:'oRYek-iYhSs', label:'DOC_ARQUIVO_14.mp4', ano:'2026', cat:'explicativo'},
-    {yt:'lcnxmuy5ZQM', label:'DOC_ARQUIVO_15.mp4', ano:'2026', cat:'explicativo'},
-    {yt:'YPgtCl1oKVA', label:'DOC_ARQUIVO_16.mp4', ano:'2026', cat:'explicativo'},
-    {yt:'I3MrwuUUFzE', label:'DOC_ARQUIVO_17.mp4', ano:'2026', cat:'explicativo'},
-    {yt:'nomhRpPynyg', label:'DOC_ARQUIVO_18.mp4', ano:'2026', cat:'explicativo'}
+    {yt:'nnONog3UGMk', label:'DOC_ARQUIVO_02.mp4', cat:'explicativo'},
+    {yt:'iGDj6OzDSZc', label:'DOC_ARQUIVO_07.mp4', cat:'explicativo'},
+    {yt:'019QUG1fmro', label:'DOC_ARQUIVO_08.mp4', cat:'explicativo'},
+    {yt:'1ixhxSVZtIo', label:'DOC_ARQUIVO_09.mp4', cat:'explicativo'},
+    {yt:'wfXfG8ULGDY', label:'DOC_ARQUIVO_01.mp4', cat:'gameplay'},
+    {yt:'2TCUJv1k6Fc', label:'DOC_ARQUIVO_03.mp4', cat:'gameplay'},
+    {yt:'jed83po7YzY', label:'DOC_ARQUIVO_04.mp4', cat:'gameplay'},
+    {yt:'mYKNXIumILY', label:'DOC_ARQUIVO_05.mp4', cat:'gameplay'},
+    {yt:'C0plDAADgWc', label:'DOC_ARQUIVO_06.mp4', cat:'gameplay'},
+    {yt:'HAG4VlghNrE', label:'DOC_ARQUIVO_10.mp4', cat:'gameplay'},
+    {yt:'hrvagCX452I', label:'DOC_ARQUIVO_11.mp4', cat:'gameplay'},
+    {yt:'jAbU6qjZBKM', label:'DOC_ARQUIVO_12.mp4', cat:'gameplay'},
+    {yt:'rq8P4PSiKN4', label:'DOC_ARQUIVO_13.mp4', cat:'explicativo'},
+    {yt:'oRYek-iYhSs', label:'DOC_ARQUIVO_14.mp4', cat:'explicativo'},
+    {yt:'lcnxmuy5ZQM', label:'DOC_ARQUIVO_15.mp4', cat:'explicativo'},
+    {yt:'YPgtCl1oKVA', label:'DOC_ARQUIVO_16.mp4', cat:'explicativo'},
+    {yt:'I3MrwuUUFzE', label:'DOC_ARQUIVO_17.mp4', cat:'explicativo'},
+    {yt:'nomhRpPynyg', label:'DOC_ARQUIVO_18.mp4', cat:'explicativo'}
   ],
   shorts: [
-    {f:'rageLol_1080x1920_8mb.mp4',        label:'RAGE_LOL.mp4',      cliente:'Von Gusto', ano:'2025', peso:'820 MB', status:'ENTREGUE'},
-    {f:'eraHumano_CONFIA_1080x1920p.mp4',  label:'ERA_HUMANO.mp4',    cliente:'caioxapo',  ano:'2025', peso:'640 MB', status:'ENTREGUE'},
-    {f:'gustaoTapao_1080x1920p_8mb.mp4',   label:'GUSTAO_TAPAO.mp4',  cliente:'Von Gusto', ano:'2025', peso:'710 MB', status:'ENTREGUE'},
-    {f:'sonoGusto_1080x1920p_8mb.mp4',     label:'SONO_GUSTO.mp4',    cliente:'Von Gusto', ano:'2025', peso:'590 MB', status:'ENTREGUE'},
-    {f:'gustoCS2_1080x1920p_8mb.mp4',      label:'GUSTO_CS2.mp4',     cliente:'Von Gusto', ano:'2026', peso:'880 MB', status:'ENTREGUE'},
-    {f:'mavalgasBURRO_1080x1920p_8mb.mp4', label:'MAVALGAS.mp4',      cliente:'Mavalgas',  ano:'2026', peso:'760 MB', status:'ENTREGUE'},
-    {f:'gritoGusto_1080x1920p_8mb.mp4',    label:'GRITO_GUSTO.mp4',   cliente:'Von Gusto', ano:'2026', peso:'540 MB', status:'ENTREGUE'},
-    {yt:'fnE-hNGZh1g',                     label:'NEEDY_OVERDOSE.mp4', cliente:'caioxapo', ano:'2026'}
+    {f:'rageLol_1080x1920_8mb.mp4', dur:'0:40',        label:'RAGE_LOL.mp4',      cliente:'Von Gusto'},
+    {f:'eraHumano_CONFIA_1080x1920p.mp4', dur:'0:18',  label:'ERA_HUMANO.mp4',    cliente:'caioxapo'},
+    {f:'gustaoTapao_1080x1920p_8mb.mp4', dur:'0:15',   label:'GUSTAO_TAPAO.mp4',  cliente:'Von Gusto'},
+    {f:'sonoGusto_1080x1920p_8mb.mp4', dur:'0:19',     label:'SONO_GUSTO.mp4',    cliente:'Von Gusto'},
+    {f:'gustoCS2_1080x1920p_8mb.mp4', dur:'0:23',      label:'GUSTO_CS2.mp4',     cliente:'Von Gusto'},
+    {f:'mavalgasBURRO_1080x1920p_8mb.mp4', dur:'0:33', label:'MAVALGAS.mp4',      cliente:'Mavalgas'},
+    {f:'gritoGusto_1080x1920p_8mb.mp4', dur:'0:38',    label:'GRITO_GUSTO.mp4',   cliente:'Von Gusto'},
+    {yt:'fnE-hNGZh1g',                     label:'NEEDY_OVERDOSE.mp4', cliente:'caioxapo'}
   ]
 };
-const ST_CLASS = {EXPORTADO:'exp', APROVADO:'apr', ARQUIVADO:'arc', PUBLICADO:'pub', ENTREGUE:'ent'};
 
 /* =========================================================
    ESTUDO DE CASO - AMIN WAKE
@@ -231,7 +231,8 @@ const translations = {
     "cs.channelname":"Canal: Amin Wake",
     "cs.channelstats":"236 mil inscritos · 16.901.375 visualizações",
     "wf.eyebrow":"REF: EL-03 · PROVA DE PROCESSO","wf.title":"Do bruto ao luxo","wf.play":"Reproduzir","wf.raw":"BRUTO","wf.edit":"EDITADO",
-    "wf.mod":"mod: 11/2025 · reexportado 2x · 16:9 · H.264",
+    "wf.mod":"0:48 · 16:9 · H.264",
+    "inv.cliente":"CLIENTE","inv.origem":"ORIGEM","inv.canal":"Canal próprio","inv.formato":"FORMATO","inv.plataforma":"PLATAFORMA","inv.publicado":"PUBLICADO","inv.pessoal":"Acervo pessoal","inv.particular":"Particular",
     "wf.cap":"O segredo não está no corte. Está na <strong>intenção.</strong>",
     "proc.eyebrow":"REF: EL-04 · PROTOCOLO DE PRODUÇÃO","proc.title":"Como trabalharemos juntos?","proc.sub":"Do primeiro \"oi\" até o arquivo na sua mão.","proc.stamp":"Protocolo padrão",
     "proc.s1.t":"Briefing","proc.s1.d":"Você me conta sua ideia e o que quer transmitir. Quanto mais eu entender do seu canal, melhor o corte final.",
@@ -263,9 +264,9 @@ const translations = {
     "hero.warn":"NÃO REMOVER",
     "port.count":"ACERVO EM EXPANSÃO · <b>DEZENAS DE ITENS</b> CATALOGADOS · 3 CAIXAS ABERTAS",
     "sv.dead":"projetos antigos, testes e versões que ficaram pelo caminho. guardados, mas fora de catálogo.","sv.deadstamp":"Arquivado",
-    "about.k1":"Responsável","about.k2":"Especialidade","about.v2":"Narrativas e edição cinematográfica","about.k3":"Base","about.v3":"Interior de SP, Brasil","about.k4":"Arquivo iniciado","about.k5":"Estado","about.v5":"Em atividade","about.k6":"Última atualização","about.v6":"Hoje",
+    "about.k1":"Responsável","about.k2":"Especialidade","about.v2":"Narrativas e edição cinematográfica","about.k3":"Base","about.v3":"Interior de SP, Brasil","about.k4":"Arquivo iniciado","about.k5":"Estado","about.v5":"Em atividade",
     "fa.title":"Arquivo eliseu.","fa.sub":"Um acervo pessoal de vídeos, artes e documentos de produção. Ainda em expansão. O visitante recebeu autorização temporária para explorar.",
-    "fa.l1":"Estado do acervo","fa.v1":"EM ATIVIDADE","fa.l2":"Iniciado em","fa.l3":"Caixas de mídia abertas","fa.l4":"Documentado","fa.v4":"ANOS DE TRABALHO","fa.l5":"Última atualização",
+    "fa.l1":"Estado do acervo","fa.v1":"EM ATIVIDADE","fa.l2":"Iniciado em","fa.l3":"Caixas de mídia abertas","fa.l4":"Documentado","fa.v4":"ANOS DE TRABALHO",
     "about.title":"Sou editor. Sou designer.<br>Mas antes de tudo, sou <span class=\"signal-txt\">criador.</span>",
     "about.note":"qualidade &gt; quantidade.<br>sempre.",
     "about.f1":"NOME: <b>Eliseu</b>","about.f2":"FUNÇÃO: <b>Editor & Documentarista</b>","about.f3":"BASE: <b>Interior de SP, Brasil</b>","about.f4":"STATUS: <b>Em atividade</b>",
@@ -330,7 +331,8 @@ const translations = {
     "cs.channelname":"Channel: Amin Wake",
     "cs.channelstats":"236K subscribers · 16,901,375 views",
     "wf.eyebrow":"REF: EL-03 · PROCESS PROOF","wf.title":"From raw to polished","wf.play":"Play","wf.raw":"RAW","wf.edit":"EDITED",
-    "wf.mod":"mod: 11/2025 · re-exported 2x · 16:9 · H.264",
+    "wf.mod":"0:48 · 16:9 · H.264",
+    "inv.cliente":"CLIENT","inv.origem":"SOURCE","inv.canal":"My own channel","inv.formato":"FORMAT","inv.plataforma":"PLATFORM","inv.publicado":"PUBLISHED","inv.pessoal":"Personal archive","inv.particular":"Private client",
     "wf.cap":"The secret isn't in the cut. It's in the <strong>intention.</strong>",
     "proc.eyebrow":"REF: EL-04 · PRODUCTION PROTOCOL","proc.title":"How we'll work together?","proc.sub":"From the first message to the final file in your hands.","proc.stamp":"Protocolo padrão",
     "proc.s1.t":"Briefing","proc.s1.d":"You tell me your idea and what you want to say. The more I understand your channel, the better the final cut.",
@@ -362,9 +364,9 @@ const translations = {
     "hero.warn":"DO NOT REMOVE",
     "port.count":"ARCHIVE EXPANDING · <b>DOZENS OF ITEMS</b> CATALOGUED · 3 BOXES OPEN",
     "sv.dead":"old projects, tests and versions that fell by the wayside. kept, but off the catalog.","sv.deadstamp":"Arquivado",
-    "about.k1":"Responsible","about.k2":"Specialty","about.v2":"Narrative and cinematic editing","about.k3":"Base","about.v3":"São Paulo countryside, Brazil","about.k4":"Archive started","about.k5":"Status","about.v5":"Active","about.k6":"Last updated","about.v6":"Today",
+    "about.k1":"Responsible","about.k2":"Specialty","about.v2":"Narrative and cinematic editing","about.k3":"Base","about.v3":"São Paulo countryside, Brazil","about.k4":"Archive started","about.k5":"Status","about.v5":"Active",
     "fa.title":"eliseu. Archive","fa.sub":"A personal archive of videos, art and production documents. Still expanding. The visitor was granted temporary authorization to explore.",
-    "fa.l1":"Archive status","fa.v1":"ACTIVE","fa.l2":"Started in","fa.l3":"Open media boxes","fa.l4":"Documented","fa.v4":"YEARS OF WORK","fa.l5":"Last updated",
+    "fa.l1":"Archive status","fa.v1":"ACTIVE","fa.l2":"Started in","fa.l3":"Open media boxes","fa.l4":"Documented","fa.v4":"YEARS OF WORK",
     "about.title":"I'm an editor. A designer.<br>But above all, I'm a <span class=\"signal-txt\">creator.</span>",
     "about.note":"quality &gt; quantity.<br>always.",
     "about.f1":"NAME: <b>Eliseu</b>","about.f2":"ROLE: <b>Editor & Documentary Maker</b>","about.f3":"BASE: <b>São Paulo countryside, Brazil</b>","about.f4":"STATUS: <b>Active</b>",
@@ -411,7 +413,12 @@ const DISCORD_USER = 'cadeirantemaromba';
 let currentLang = localStorage.getItem('cm-lang') || 'pt';
 
 /* ---------- RENDER DO INVENTÁRIO ---------- */
-function metaCell(k,v){ return `<span>${k}: <b>${v}</b></span>`; }
+/* k = chave de tradução do rótulo · vk = chave de tradução do valor (opcional) */
+function metaCell(k,v,vk){ return v ? `<span><i data-i18n="${k}"></i>: <b${vk?` data-i18n="${vk}"`:''}>${v}</b></span>` : ''; }
+const VALUE_KEY = {'Acervo pessoal':'inv.pessoal', 'Particular':'inv.particular'};
+function originCell(it){
+  return it.canal ? metaCell('inv.origem','Canal próprio','inv.canal') : metaCell('inv.cliente', it.cliente, VALUE_KEY[it.cliente]);
+}
 function renderArchive(){
   /* Caixa A - motion (16:9 locais) */
   const gm = document.querySelector('#cat-motion .vgrid');
@@ -433,9 +440,9 @@ function renderArchive(){
   gm.innerHTML = featured + ARCHIVE.motion.map((it,i)=>{
     const no = 'EL-01' + String(i+1).padStart(2,'0');
     return `<div class="rec h16 halftone">
-      <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st ${ST_CLASS[it.status]}">${it.status}</span></div>
+      <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st arc">${it.dur}</span></div>
       <div class="frame"><video muted loop controls playsinline class="lazy" preload="none"><source data-src="videos/${it.f}" type="video/mp4"></video><div class="vhs-fx" aria-hidden="true"></div></div>
-      <div class="rec-meta">${metaCell('CLIENTE',it.cliente)}${metaCell('ANO',it.ano)}${metaCell('PESO',it.peso)}${metaCell('FORMATO','16:9')}</div>
+      <div class="rec-meta">${originCell(it)}${metaCell('inv.formato','16:9')}</div>
     </div>`;
   }).join('');
 
@@ -444,9 +451,9 @@ function renderArchive(){
   gl.innerHTML = ARCHIVE.longos.map((it,i)=>{
     const no = 'EL-02' + String(i+1).padStart(2,'0');
     return `<div class="rec h16 yt halftone" data-vid="${it.yt}" data-sub="${it.cat}">
-      <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st pub">PUBLICADO</span></div>
+      <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st pub" data-i18n="inv.publicado">PUBLICADO</span></div>
       <div class="frame"><img loading="lazy" alt="Vídeo do YouTube"><div class="ytp"><span></span></div></div>
-      <div class="rec-meta">${metaCell('PLATAFORMA','YouTube')}${metaCell('ANO',it.ano)}${metaCell('PESO','ONLINE')}${metaCell('FORMATO','16:9')}</div>
+      <div class="rec-meta">${metaCell('inv.plataforma','YouTube')}${metaCell('inv.formato','16:9')}</div>
     </div>`;
   }).join('');
 
@@ -456,15 +463,15 @@ function renderArchive(){
     const no = 'EL-04' + String(i+1).padStart(2,'0');
     if(it.yt){
       return `<div class="rec v916 yt halftone" data-vid="${it.yt}">
-        <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st pub">PUBLICADO</span></div>
+        <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st pub" data-i18n="inv.publicado">PUBLICADO</span></div>
         <div class="frame"><img loading="lazy" alt="Vídeo do YouTube"><div class="ytp"><span></span></div></div>
-        <div class="rec-meta">${metaCell('CLIENTE',it.cliente)}${metaCell('ANO',it.ano)}${metaCell('PLATAFORMA','YouTube')}${metaCell('FORMATO','9:16')}</div>
+        <div class="rec-meta">${originCell(it)}${metaCell('inv.plataforma','YouTube')}</div>
       </div>`;
     }
     return `<div class="rec v916 halftone">
-      <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st ${ST_CLASS[it.status]}">${it.status}</span></div>
+      <div class="rec-label"><span class="rec-no">${no}</span><span class="rec-fn">${it.label}</span><span class="st arc">${it.dur}</span></div>
       <div class="frame"><video muted loop controls playsinline class="lazy" preload="none"><source data-src="videos/${it.f}" type="video/mp4"></video><div class="vhs-fx" aria-hidden="true"></div></div>
-      <div class="rec-meta">${metaCell('CLIENTE',it.cliente)}${metaCell('ANO',it.ano)}${metaCell('PESO',it.peso)}${metaCell('FORMATO','9:16')}</div>
+      <div class="rec-meta">${originCell(it)}${metaCell('inv.formato','9:16')}</div>
     </div>`;
   }).join('');
 }
