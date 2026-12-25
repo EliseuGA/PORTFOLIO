@@ -31,7 +31,7 @@ const ARCHIVE = {
     {f:'cancerDeBOLA_8mb.mp4', dur:'0:28',                    label:'PROJETO_CDB.mov'},
     {f:'introPoppyPlaytime_8mb.mp4', dur:'0:15',              label:'POPPY_INTRO.mov',     cliente:'caioxapo'},
     {f:'editDarthVader_1920x1080p_8mb.mp4', dur:'0:53',       label:'VADER_EDIT.mov',      cliente:'Acervo pessoal'},
-    {f:'VideoLisboa FINALIZADO_8mb.mp4', dur:'0:21',          label:'LISBOA_FINAL.mov',    cliente:'Particular'},
+    {f:'VideoLisboa FINALIZADO_8mb.mp4', dur:'0:21',          label:'LISBOA_FINAL.mov',    cliente:'Azul Linhas Aéreas'},
     {f:'introRVTHEREYET_8mb.mp4', dur:'0:18',                 label:'RV_THERE_YET.mov',    canal:true}
   ],
   /* cat: 'explicativo' (documentário/análise/iceberg, estilo Amin Wake e caioxapo)
@@ -62,7 +62,7 @@ const ARCHIVE = {
     {f:'gustaoTapao_1080x1920p_8mb.mp4', dur:'0:15',   label:'GUSTAO_TAPAO.mp4',  cliente:'Von Gusto'},
     {f:'sonoGusto_1080x1920p_8mb.mp4', dur:'0:19',     label:'SONO_GUSTO.mp4',    cliente:'Von Gusto'},
     {f:'gustoCS2_1080x1920p_8mb.mp4', dur:'0:23',      label:'GUSTO_CS2.mp4',     cliente:'Von Gusto'},
-    {f:'mavalgasBURRO_1080x1920p_8mb.mp4', dur:'0:33', label:'MAVALGAS.mp4',      cliente:'Mavalgas'},
+    {f:'mavalgasBURRO_1080x1920p_8mb.mp4', dur:'0:33', label:'MAVALGAS.mp4',      cliente:'Von Gusto'},
     {f:'gritoGusto_1080x1920p_8mb.mp4', dur:'0:38',    label:'GRITO_GUSTO.mp4',   cliente:'Von Gusto'},
     {yt:'fnE-hNGZh1g',                     label:'NEEDY_OVERDOSE.mp4', cliente:'caioxapo'}
   ]
@@ -233,7 +233,7 @@ const translations = {
     "wf.eyebrow":"REF: EL-03 · PROVA DE PROCESSO","wf.title":"Do bruto ao luxo","wf.play":"Reproduzir","wf.raw":"BRUTO","wf.edit":"EDITADO",
     "boot.band":"ARQUIVO ELISEU.","boot.reg":"REGISTRO DE ACESSO","boot.vis":"VISITANTE Nº","boot.date":"DATA:","boot.sector":"SETOR: ACERVO GERAL","boot.stamp":"Acesso autorizado","gaf.long":"EDIÇÃO LONGA","gaf.doc":"DOCUMENTÁRIO","about.access":"<b>ACESSO:</b> PÚBLICO","wf.st":"EXPORTADO","port.fband":"EL-DESTAQUE","test.from":"DE:","test.subj":"ASSUNTO:","test.date":"RECEBIDA:","test.a.f":"12 mil views no 2º vídeo","test.b.f":"235 mil inscritos · jul/2026","test.c.f":"851 mil views · 1º vídeo do canal","test.d.f":"documentário completo","cs.band":"PROJETO EL-CS · AMIN WAKE","cs.role":"cliente · documentário completo","msn.hi":"E aí! Escolhe uma pergunta aqui embaixo que eu respondo.","msn.nudge":"Chamar atenção","msn.here":"Opa, tô aqui! Manda.","nle.start":"INÍCIO","nle.port":"INVENTÁRIO","nle.wf":"PROCESSO","nle.proc":"PROTOCOLO","nle.serv":"GAVETA","nle.test":"CARTAS","nle.about":"FICHA",
     "wf.mod":"0:48 · 16:9 · H.264",
-    "inv.cliente":"CLIENTE","inv.origem":"ORIGEM","inv.canal":"Canal próprio","inv.formato":"FORMATO","inv.plataforma":"PLATAFORMA","inv.publicado":"PUBLICADO","inv.pessoal":"Acervo pessoal","inv.particular":"Particular",
+    "inv.cliente":"CLIENTE","inv.origem":"ORIGEM","inv.canal":"Canal próprio","inv.formato":"FORMATO","inv.plataforma":"PLATAFORMA","inv.publicado":"PUBLICADO","inv.pessoal":"Acervo pessoal",
     "wf.cap":"O segredo não está no corte. Está na <strong>intenção.</strong>",
     "proc.eyebrow":"REF: EL-04 · PROTOCOLO DE PRODUÇÃO","proc.title":"Como trabalharemos juntos?","proc.sub":"Do primeiro \"oi\" até o arquivo na sua mão.","proc.stamp":"Protocolo padrão",
     "proc.s1.t":"Briefing","proc.s1.d":"Você me conta sua ideia e o que quer transmitir. Quanto mais eu entender do seu canal, melhor o corte final.",
@@ -254,7 +254,7 @@ const translations = {
     "test.eyebrow":"REF: EL-06 · CORRESPONDÊNCIA RECEBIDA","test.title":"O que dizem sobre mim","test.stamp":"Arquivada","test.caseHint":"Ver estudo de caso completo →",
     "test.a.s":"edição + sprites","test.b.s":"edição do iceberg","test.c.s":"vídeos do canal",
     "test.a":"Quando vi o nível da edição, não pensei duas vezes antes de entrar em contato. Ele fez uma edição elogiada por muitos, e ainda desenhou os sprites do meu personagem e a thumbnail. Grande trabalho!",
-    "test.b":"Pô, a edição tá muito boa, mano. Não é um assunto que eu curto, não sou muito fã de Analog Horror, mas o vídeo ficou mó bom. A qualidade tá muito boa. Parabéns!",
+    "test.b":"Pô, a edição tá muito boa, mano. Não é um assunto que eu curto, não sou muito fã de Analog Horror, mas o vídeo ficou mó bom. A qualidade tá muito pica. Parabéns!",
     "test.c":"Precisava de alguém que entendesse de jogos e soubesse editar com energia. O primeiro vídeo que postei no canal passou de 851 mil views, e a edição foi muito elogiada.",
     "test.d.s":"documentário completo",
     "test.d":"Se você busca trabalhar com alguém profissional, esse é o cara! De longe a melhor experiência que tive com um editor. O trabalho superou demais as minhas expectativas 🔥",
@@ -276,7 +276,7 @@ const translations = {
     "about.p3":"Cresci consumindo muito conteúdo na internet, documentários e jogos, e é daí que vem meu maior defeito e minha maior qualidade: eu sou EXTREMAMENTE crítico. Não aguento vídeo genérico. Corte sem intenção, trilha jogada de qualquer jeito, thumbnail preguiçosa… isso realmente me incomoda.",
     "about.p4":"Quando pego um projeto, meu objetivo não é simplesmente terminar a edição. É fazer com que ela pareça inevitável, como se cada escolha tivesse exatamente um motivo para existir.",
     "about.quote":"“Você cria. Eu cuido do resto.”",
-    "about.st1":"PARCERIAS","about.st2":"ALCANÇADOS","about.st3":"DE CUIDADO",
+    "about.st2":"ALCANÇADOS","about.st3":"DE CUIDADO",
     "clap.scene":"CENA","clap.dir":"DIREÇÃO","ml.head":"NOVA CONVERSA","ml.hi":"Oi, Eliseu! Meu nome é","ml.ch":"e meu canal é","ml.need":"Estou precisando de","ml.mail":"Pode me responder em","ml.phone":"ou no WhatsApp",
     "faq.eyebrow":"REF: EL-08 · MANUAL DO CLIENTE","faq.title":"Perguntas frequentes","faq.page":"PÁGINA 07",
     "faq.q1":"Como funciona a cobrança?","faq.a1":"A cobrança é feita por <strong>valor fixo por projeto</strong>, combinado no briefing. Para projetos maiores, também trabalho por hora editada.",
@@ -334,7 +334,7 @@ const translations = {
     "wf.eyebrow":"REF: EL-03 · PROCESS PROOF","wf.title":"From raw to polished","wf.play":"Play","wf.raw":"RAW","wf.edit":"EDITED",
     "boot.band":"ELISEU. ARCHIVE","boot.reg":"ACCESS LOG","boot.vis":"VISITOR No.","boot.date":"DATE:","boot.sector":"SECTOR: GENERAL ARCHIVE","boot.stamp":"Access granted","gaf.long":"LONG-FORM EDITING","gaf.doc":"DOCUMENTARY","about.access":"<b>ACCESS:</b> PUBLIC","wf.st":"EXPORTED","port.fband":"EL-FEATURED","test.from":"FROM:","test.subj":"SUBJECT:","test.date":"RECEIVED:","test.a.f":"12K views on the 2nd video","test.b.f":"235K subscribers · Jul 2026","test.c.f":"851K views · 1st video on the channel","test.d.f":"full documentary","cs.band":"PROJECT EL-CS · AMIN WAKE","cs.role":"client · full documentary","msn.hi":"Hey! Pick a question below and I'll answer.","msn.nudge":"Nudge","msn.here":"Hey, I'm here! Go ahead.","nle.start":"START","nle.port":"INVENTORY","nle.wf":"PROCESS","nle.proc":"PROTOCOL","nle.serv":"DRAWER","nle.test":"LETTERS","nle.about":"PROFILE",
     "wf.mod":"0:48 · 16:9 · H.264",
-    "inv.cliente":"CLIENT","inv.origem":"SOURCE","inv.canal":"My own channel","inv.formato":"FORMAT","inv.plataforma":"PLATFORM","inv.publicado":"PUBLISHED","inv.pessoal":"Personal archive","inv.particular":"Private client",
+    "inv.cliente":"CLIENT","inv.origem":"SOURCE","inv.canal":"My own channel","inv.formato":"FORMAT","inv.plataforma":"PLATFORM","inv.publicado":"PUBLISHED","inv.pessoal":"Personal archive",
     "wf.cap":"The secret isn't in the cut. It's in the <strong>intention.</strong>",
     "proc.eyebrow":"REF: EL-04 · PRODUCTION PROTOCOL","proc.title":"How we'll work together","proc.sub":"From the first message to the final file in your hands.","proc.stamp":"Standard protocol",
     "proc.s1.t":"Briefing","proc.s1.d":"You tell me your idea and what you want to say. The more I understand your channel, the better the final cut.",
@@ -355,7 +355,7 @@ const translations = {
     "test.eyebrow":"REF: EL-06 · RECEIVED CORRESPONDENCE","test.title":"What they say about me","test.stamp":"Filed","test.caseHint":"See the full case study →",
     "test.a.s":"editing + sprites","test.b.s":"iceberg editing","test.c.s":"channel videos",
     "test.a":"When I saw the editing quality, I didn't think twice before reaching out. The edit got praised by a lot of people, and he also designed my character sprites and thumbnail. Great work!",
-    "test.b":"Man, the editing is really good. It's not a topic I'm into, I'm not much of an Analog Horror fan, but the video turned out great. The quality is really good. Congrats!",
+    "test.b":"Man, the editing is really good. It's not a topic I'm into, I'm not much of an Analog Horror fan, but the video turned out great. The quality is badass. Congrats!",
     "test.c":"I needed someone who understood games and could edit with energy. The first video I posted on the channel passed 851K views, and the edit was highly praised.",
     "test.d.s":"full documentary",
     "test.d":"If you're looking to work with a professional, this is the guy! By far the best experience I've had with an editor. The work went way beyond my expectations 🔥",
@@ -377,7 +377,7 @@ const translations = {
     "about.p3":"I grew up consuming a lot of content online, documentaries and games, and that's where my biggest flaw and my biggest quality come from: I'm EXTREMELY critical. I can't stand generic videos. Cuts with no intention, music thrown in carelessly, lazy thumbnails… that genuinely bothers me.",
     "about.p4":"When I take on a project, my goal isn't just to finish the edit. It's to make it feel inevitable, as if every choice had exactly one reason to exist.",
     "about.quote":"“You create. I handle the rest.”",
-    "about.st1":"PARTNERSHIPS","about.st2":"REACHED","about.st3":"OF CARE",
+    "about.st2":"REACHED","about.st3":"OF CARE",
     "clap.scene":"SCENE","clap.dir":"DIRECTOR","ml.head":"NEW CONVERSATION","ml.hi":"Hi Eliseu! My name is","ml.ch":"and my channel is","ml.need":"I need","ml.mail":"You can reply to","ml.phone":"or on WhatsApp",
     "faq.eyebrow":"REF: EL-08 · CLIENT MANUAL","faq.title":"Frequently asked questions","faq.page":"PAGE 07",
     "faq.q1":"How does pricing work?","faq.a1":"Pricing is a <strong>fixed rate per project</strong>, agreed on during the briefing. For larger projects I can also work hourly.",
@@ -426,7 +426,7 @@ function lazyVideo(f, so){
 }
 /* k = chave de tradução do rótulo · vk = chave de tradução do valor (opcional) */
 function metaCell(k,v,vk){ return v ? `<span><i data-i18n="${k}"></i>: <b${vk?` data-i18n="${vk}"`:''}>${v}</b></span>` : ''; }
-const VALUE_KEY = {'Acervo pessoal':'inv.pessoal', 'Particular':'inv.particular'};
+const VALUE_KEY = {'Acervo pessoal':'inv.pessoal'};
 function originCell(it){
   return it.canal ? metaCell('inv.origem','Canal próprio','inv.canal') : metaCell('inv.cliente', it.cliente, VALUE_KEY[it.cliente]);
 }
