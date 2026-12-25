@@ -809,6 +809,7 @@ function initChrome(){
   const tbSection = document.getElementById('tbSection');
   const sections = [
     {id:'inicio', label:{pt:'EL-00 · MESA', en:'EL-00 · DESK'}},
+    {id:'clientes', label:{pt:'EL-C0 · FITAS', en:'EL-C0 · TAPES'}},
     {id:'trabalhos', label:{pt:'EL-01 · INVENTÁRIO', en:'EL-01 · INVENTORY'}},
     {id:'servicos', label:{pt:'EL-05 · GAVETA', en:'EL-05 · DRAWER'}},
     {id:'sobre', label:{pt:'EL-07 · FICHA', en:'EL-07 · PROFILE'}},

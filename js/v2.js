@@ -50,7 +50,7 @@
   }
 
   /* o site é uma timeline */
-  const parts=[['#inicio','nle.start','#FF5800'],['#trabalhos','nle.port','#C2A06E'],['.workflow','nle.wf','#7fb2ff'],['.process','nle.proc','#FFF1E4'],['#servicos','nle.serv','#EFDCA9'],['.testimonials','nle.test','#d9c7a8'],['#sobre','nle.about','#e0664a'],['.faq','CHAT','#9dbb8b'],['#contato','BRIEFING','#f0b25c']].filter(p=>$(p[0]));
+  const parts=[['#inicio','nle.start','#FF5800'],['#clientes','nle.fitas','#7d93ff'],['#trabalhos','nle.port','#C2A06E'],['.workflow','nle.wf','#7fb2ff'],['.process','nle.proc','#FFF1E4'],['#servicos','nle.serv','#EFDCA9'],['.testimonials','nle.test','#d9c7a8'],['#sobre','nle.about','#e0664a'],['.faq','CHAT','#9dbb8b'],['#contato','BRIEFING','#f0b25c']].filter(p=>$(p[0]));
   const bar=document.createElement('nav'); bar.className='nle'; bar.setAttribute('aria-label','Linha do tempo do site');
   bar.innerHTML='<div class="nle-tc">00:00:00:00</div><div class="nle-track">'+parts.map(p=>`<button type="button" class="nle-clip" style="--c:${p[2]}"${p[1].includes('.')?` data-i18n="${p[1]}"`:''}>${p[1]}</button>`).join('')+'<i class="nle-head"></i></div>';
   document.body.appendChild(bar);

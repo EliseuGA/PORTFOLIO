@@ -36,6 +36,9 @@ if(s==='off'||(s!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches)
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon_eli.png">
 <link rel="apple-touch-icon" href="img/apple_eli.png">
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/fitas.css">
+<!-- sem JavaScript, a tela de abertura nunca sairia da frente -->
+<noscript><style>#boot{display:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo / Skip to content</a>
@@ -170,6 +173,29 @@ if(s==='off'||(s!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches)
 <div class="tape"><div class="tape-track" id="tapeTrack"></div></div>
 
 <div class="gaffer" aria-hidden="true"><div class="gaffer-run"><span data-i18n="gaf.long">EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span data-i18n="gaf.doc">DOCUMENTÁRIO</span><b>●</b><span data-i18n="gaf.long">EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span data-i18n="gaf.doc">DOCUMENTÁRIO</span><b>●</b><span data-i18n="gaf.long">EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span data-i18n="gaf.doc">DOCUMENTÁRIO</span><b>●</b><span data-i18n="gaf.long">EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span data-i18n="gaf.doc">DOCUMENTÁRIO</span><b>●</b></div></div>
+
+<!-- FITAS DO ARQUIVO - clientes. As fitas nascem de js/clientes.js -->
+<section id="clientes" class="fitas">
+  <div class="sec-head">
+    <span class="eyebrow" data-i18n="fitas.eyebrow">REF: EL-C00 · CLIENTES</span>
+    <h2 data-i18n="fitas.title">Fitas do arquivo</h2>
+    <p class="sec-sub" data-i18n="fitas.sub">Cada fita guarda o trabalho feito para um cliente. Escolha uma e coloque no videocassete.</p>
+  </div>
+  <noscript>
+    <style>.estante{display:none!important}</style>
+    <p class="fitas-nojs">As fitas precisam de JavaScript para sair da prateleira. Para falar comigo, <a href="mailto:cadeirantemaromba@gmail.com">me mande um e-mail</a>.</p>
+  </noscript>
+  <div class="estante">
+    <div class="andar andar-vcr" aria-hidden="true">
+      <div class="vcr">
+        <div class="vcr-boca"><span class="vcr-tampa"><span>VHS</span><span>eliseu.</span></span></div>
+        <div class="vcr-visor"><span class="visor-1">INSIRA UMA FITA</span><span class="visor-2">--:--</span></div>
+        <div class="vcr-bts"><i><svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M1 1h8v8H1z"/></svg></i><i><svg viewBox="0 0 10 10"><path d="M5 0l5 6H0zM0 8h10v2H0z"/></svg></i></div>
+      </div>
+      <div class="tabua"></div>
+    </div>
+  </div>
+</section>
 
 <!-- INVENTÁRIO - caixa de mídias (kraft) -->
 <section id="trabalhos" class="portfolio lazy-sec">
@@ -588,6 +614,8 @@ if(s==='off'||(s!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches)
 </footer>
 
 <script src="js/script.js"></script>
+<script src="js/clientes.js"></script>
+<script src="js/fitas.js"></script>
 <script src="js/v2.js"></script>
 </body>
 </html>

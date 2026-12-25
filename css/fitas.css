@@ -1,0 +1,118 @@
+/* =========================================================
+   FITAS DO ARQUIVO: estante de aço azul, fitas VHS e um videocassete
+========================================================= */
+.fitas{background:var(--cream);padding:clamp(90px,10vw,140px) clamp(20px,4vw,56px) clamp(70px,8vw,110px);color:var(--ink)}
+.fitas .sec-head,.estante{max-width:var(--max);margin-left:auto;margin-right:auto}
+.fitas .sec-head{margin-bottom:clamp(36px,5vw,64px)}
+.fitas .eyebrow::before{background:var(--blue)}
+.fitas .sec-head h2{color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+.fitas .sec-sub{color:#4a4238}
+
+/* ---- estante: montantes furados + tábuas ---- */
+.estante{--aco:var(--blue);--aco-esc:#001fA8;--h:260px;--w:72px;--prof:96px;position:relative;padding:28px 34px 34px}
+.estante::before,.estante::after{content:'';position:absolute;top:0;bottom:0;width:22px;background:
+  radial-gradient(ellipse 3px 6px at 50% 50%,#000c 0 98%,transparent) 0 0/22px 30px var(--aco)}
+.estante::before{left:0;border-right:4px solid var(--aco-esc)}
+.estante::after{right:0;border-left:4px solid var(--aco-esc)}
+.andar{position:relative}
+.andar+.andar{margin-top:46px}
+.tabua{position:relative;z-index:3;height:26px;margin:0 -12px;background:var(--aco);border-top:4px solid #3355F2;border-bottom:5px solid var(--aco-esc)}
+.tabua-etq{position:absolute;left:26px;top:-1px;background:var(--card);color:var(--ink);border:1px solid var(--ink);padding:1px 10px;font:700 .62rem/1.5 var(--mono);letter-spacing:.5px}
+
+/* ---- fita ---- */
+/* a câmera fica no trilho; a lista só repassa o 3D, para uma fita tapar a outra na ordem certa */
+.trilho{perspective:900px;perspective-origin:50% -20%}
+.prateleira{list-style:none;margin:0;padding:18px 10px 0;display:flex;align-items:flex-end;gap:5px;transform-style:preserve-3d}
+.fita{flex:0 0 auto;width:calc(var(--w) + var(--dw));height:var(--h);transform-style:preserve-3d}
+.fita a{display:block;height:100%;transform-style:preserve-3d;color:inherit;text-decoration:none;outline:none}
+.fita-3d{display:block;position:relative;height:100%;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotate(var(--r));transition:transform .16s ease-out}
+.f-frente,.f-lado,.f-topo{position:absolute;background:#1d1a17}
+.f-frente{inset:0;border-radius:2px;padding:16px 7px 30px;box-shadow:inset 0 0 0 1px #3a342d;
+  background:repeating-linear-gradient(0deg,#0c0a08 0 2px,#2b2621 2px 5px) 50% calc(100% - 7px)/calc(100% - 18px) 16px no-repeat #1d1a17}
+.f-lado{top:0;bottom:0;width:var(--prof);background:#0f0d0b}
+.f-dir{left:100%;transform-origin:0 50%;transform:rotateY(90deg)}
+.f-esq{right:100%;transform-origin:100% 50%;transform:rotateY(-90deg)}
+.f-topo{left:0;right:0;bottom:100%;height:var(--prof);background:#38322b;transform-origin:50% 100%;transform:rotateX(90deg)}
+
+/* etiqueta */
+.selo{position:relative;display:grid;grid-template:auto 1fr/1fr auto;height:100%;background:var(--card);border-radius:3px;overflow:hidden}
+.selo-cod{grid-column:1/-1;background:var(--acento);color:var(--tinta);font:700 .62rem/1 var(--mono);text-align:center;padding:7px 0 6px;border-bottom:2px solid var(--ink)}
+.selo-nome,.selo-nota{writing-mode:vertical-rl;white-space:nowrap;padding-top:9px}
+.selo-nome{grid-column:2;grid-row:2;font:400 1.75rem/1 var(--poster);text-transform:uppercase;letter-spacing:.5px;padding-right:2px}
+.selo-nota{grid-column:1;grid-row:2;justify-self:end;font:600 1rem/1 var(--hand);color:#4a4238}
+.selo-img{grid-column:1/-1;grid-row:2;width:100%;height:100%;object-fit:contain}
+.selo-pend{position:absolute;left:50%;bottom:7px;transform:translateX(-50%) rotate(-5deg);background:var(--orange);color:#17130F;font:700 .6rem/1 var(--mono);padding:4px 3px;border:1px solid #17130F}
+/* canto que descola */
+.selo::after{content:'';position:absolute;right:0;bottom:0;border:solid;border-width:0 0 14px 14px;border-color:transparent transparent #1d1a17 #cfc4ad;transform:scale(0);transform-origin:100% 100%;transition:transform .16s ease-out}
+.fita-virgem .selo{background:repeating-linear-gradient(90deg,transparent 0 13px,#9fb0c8 13px 14px) 7px 0 var(--card)}
+.fita-virgem .selo-nome{grid-column:1/-1;justify-self:center;font:600 1.9rem/1 var(--hand);text-transform:none;color:var(--blue);padding-top:14px}
+
+.fita a:focus-visible .fita-3d,.fita a:active .fita-3d{transform:translateZ(28px) translateY(-6px) rotateY(-12deg);transition-duration:.2s}
+@media(hover:hover){.fita a:hover .fita-3d{transform:translateZ(28px) translateY(-6px) rotateY(-12deg);transition-duration:.2s}
+  .fita a:hover .selo::after{transform:none}}
+.fita a:focus-visible .selo::after{transform:none}
+.fita a:focus-visible .f-frente{outline:4px solid var(--blue);outline-offset:3px}
+
+/* ---- videocassete ---- */
+.vcr{position:relative;z-index:2;width:100%;max-width:440px;margin:0 auto;background:#24211e;border:3px solid #0c0a08;border-bottom-width:8px;border-radius:4px;padding:16px 18px 14px;color:#d9d0c0;
+  display:grid;grid-template-columns:1fr auto;gap:14px 16px;align-items:end}
+.vcr::before,.vcr::after{content:'';position:absolute;bottom:-15px;width:34px;height:8px;background:#0c0a08}
+.vcr::before{left:26px}.vcr::after{right:26px}
+.andar-vcr .tabua{margin-top:7px}
+.vcr-boca{grid-column:1/-1;height:54px;background:#0a0908;border:2px solid #4a433b;border-radius:3px;padding:5px}
+.vcr-tampa{display:flex;align-items:center;justify-content:space-between;height:100%;background:#312c27;border-top:1px solid #5a5148;padding:0 14px;font:700 .72rem/1 var(--mono);letter-spacing:1px}
+.vcr-visor{min-width:0;background:#07110f;border:2px solid #0c0a08;padding:9px 12px;color:#7fe9d2;font-family:var(--mono);text-transform:uppercase;height:62px}
+.visor-1,.visor-2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.visor-1{font-weight:700;font-size:1rem;line-height:1.35}
+.visor-2{font-size:.72rem;line-height:1.5}
+.vcr-bts{display:grid;grid-template-columns:repeat(2,34px);gap:6px}
+.vcr-bts i{height:26px;background:#3b352f;border:1px solid #0c0a08;border-bottom-width:4px;border-radius:2px;display:grid;place-items:center}
+.vcr-bts svg{width:11px;height:11px;fill:#d9d0c0}
+
+.fitas-nojs{max-width:var(--max);margin:0 auto;font-size:1rem;line-height:1.7}
+.fitas-nojs a{color:var(--blue);font-weight:700}
+
+/* ---- computador largo: fitas e videocassete na mesma linha ---- */
+@media(min-width:1200px){
+  .estante{display:grid;grid-template-columns:minmax(0,1fr) 410px;align-items:end}
+  .andar-fitas{grid-column:1}
+  .andar-vcr{grid-column:2;grid-row:1;margin-top:0!important}
+  .andar-fitas:not(:first-child){grid-column:1/-1}
+  .andar-fitas:first-child .tabua{margin-right:0}.andar-vcr .tabua{margin-left:0}
+}
+@media(min-width:1024px) and (max-width:1199px){.prateleira{justify-content:center}}
+
+/* ---- tablet ---- */
+@media(min-width:600px) and (max-width:1023px){
+  .estante{--h:220px;--w:60px;--prof:80px}
+  .trilho{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .prateleira{padding-top:34px;width:max-content;min-width:100%;justify-content:center}
+  .fita{scroll-snap-align:start}
+  .selo-nome{font-size:1.45rem}.selo-nota{font-size:.85rem}.selo-cod{font-size:.56rem}.selo-pend{font-size:.52rem}
+  .fita-virgem .selo-nome{font-size:1.6rem}
+}
+
+/* ---- celular: fitas deitadas, uma pilha ---- */
+@media(max-width:599px){
+  .estante{padding:20px 18px 26px}
+  .estante::before,.estante::after{width:12px;background-size:12px 30px}
+  .tabua{margin:0 -4px}
+  .prateleira{flex-direction:column;align-items:stretch;gap:3px;padding:0 2px}
+  .fita{width:auto;height:68px}
+  .fita-3d{transform:translateX(calc(var(--dw) * .6))}
+  .f-lado,.f-topo{display:none}
+  .f-frente{padding:7px 22px 7px 8px;background:repeating-linear-gradient(90deg,#0c0a08 0 2px,#2b2621 2px 5px) calc(100% - 6px) 50%/11px calc(100% - 18px) no-repeat #1d1a17}
+  .selo{grid-template:1fr auto/auto minmax(0,1fr) auto;align-items:center;column-gap:10px}
+  .selo-cod{grid-column:1;grid-row:1/-1;align-self:stretch;display:grid;place-items:center;padding:0 8px;border-bottom:0;border-right:2px solid var(--ink)}
+  .selo-nome,.selo-nota{writing-mode:horizontal-tb;padding:0;overflow:hidden;text-overflow:ellipsis}
+  .selo-nome{grid-column:2;grid-row:1;align-self:end;font-size:1.35rem;line-height:1.15}
+  .selo-nota{grid-column:2;grid-row:2;justify-self:start;max-width:100%;font-size:1rem;line-height:1.2;padding:0 5px 3px 0}
+  .selo-img{grid-column:2;grid-row:1/-1;object-position:left}
+  .selo-pend{position:static;grid-column:3;grid-row:1/-1;transform:rotate(-5deg);margin-right:10px}
+  .fita-virgem .selo{background:repeating-linear-gradient(0deg,transparent 0 13px,#9fb0c8 13px 14px) var(--card)}
+  .fita-virgem .selo-nome{grid-column:2/-1;grid-row:1/-1;align-self:center;justify-self:start;font-size:1.7rem;line-height:1.3;padding:0 6px 0 0}
+  .fita a:active .fita-3d,.fita a:focus-visible .fita-3d{transform:translateX(12px)}
+  .fita a:focus-visible .f-frente{outline-offset:-4px}
+  .andar+.andar{margin-top:30px}
+  .vcr{padding:12px}
+}
