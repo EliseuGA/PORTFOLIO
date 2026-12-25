@@ -15,11 +15,11 @@
    autoral:true é o canal do próprio Eliseu, não um cliente.
 
    accent: provisório em todos. Amin, VonGusto e Caioxapo: tirado do avatar.
-   #9A948A nos outros quatro é só um cinza neutro, à espera da cor de cada um.
+   Luca, RunnyIA e MaskedKoda: tirado do próprio loop. Canal: laranja da marca.
 ========================================================= */
 const CLIENTES = [
   {
-    slug:'luca-morelli', nome:'Luca Morelli', codigo:'EL-C01', accent:'#9A948A', etiqueta:null,
+    slug:'luca-morelli', nome:'Luca Morelli', codigo:'EL-C01', accent:'#8FB4E0', etiqueta:null,
     tipo:{pt:'', en:''}, ano:null,
     frase:{pt:'', en:''},
     ficha:{precisava:{pt:'',en:''}, decidi:{pt:'',en:''}, mudou:{pt:'',en:''}},
@@ -33,7 +33,7 @@ const CLIENTES = [
     layout:'mosaico', autoral:false, link:null, pendente:true
   },
   {
-    slug:'runnyia', nome:'RunnyIA', codigo:'EL-C02', accent:'#9A948A', etiqueta:null,
+    slug:'runnyia', nome:'RunnyIA', codigo:'EL-C02', accent:'#8C7DF5', etiqueta:null,
     tipo:{pt:'', en:''}, ano:null,
     frase:{pt:'', en:''},
     ficha:{precisava:{pt:'',en:''}, decidi:{pt:'',en:''}, mudou:{pt:'',en:''}},
@@ -87,7 +87,7 @@ const CLIENTES = [
     layout:'shorts', autoral:false, link:null, pendente:true
   },
   {
-    slug:'cadeirante-maromba', nome:'Cadeirante Maromba', codigo:'EL-C06', accent:'#9A948A', etiqueta:null,
+    slug:'cadeirante-maromba', nome:'Cadeirante Maromba', codigo:'EL-C06', accent:'#FF5800', etiqueta:null,
     tipo:{pt:'', en:''}, ano:null,
     frase:{pt:'', en:''},
     ficha:{precisava:{pt:'',en:''}, decidi:{pt:'',en:''}, mudou:{pt:'',en:''}},
@@ -100,7 +100,7 @@ const CLIENTES = [
     layout:'mosaico', autoral:true, link:null, pendente:true
   },
   {
-    slug:'maskedkoda', nome:'MaskedKoda', codigo:'EL-C07', accent:'#9A948A', etiqueta:null,
+    slug:'maskedkoda', nome:'MaskedKoda', codigo:'EL-C07', accent:'#3DBB72', etiqueta:null,
     tipo:{pt:'', en:''}, ano:null,
     frase:{pt:'', en:''},
     ficha:{precisava:{pt:'',en:''}, decidi:{pt:'',en:''}, mudou:{pt:'',en:''}},
