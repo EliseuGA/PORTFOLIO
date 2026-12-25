@@ -43,7 +43,7 @@
 .selo-img{grid-column:1/-1;grid-row:2;width:100%;height:100%;object-fit:contain}
 .selo-pend{position:absolute;left:50%;bottom:7px;transform:translateX(-50%) rotate(-5deg);background:var(--orange);color:#17130F;font:700 .6rem/1 var(--mono);padding:4px 3px;border:1px solid #17130F}
 /* canto que descola */
-.selo::after{content:'';position:absolute;right:0;bottom:0;border:solid;border-width:0 0 14px 14px;border-color:transparent transparent #1d1a17 #cfc4ad;transform:scale(0);transform-origin:100% 100%;transition:transform .16s ease-out}
+.selo::after{content:'';position:absolute;left:0;bottom:0;border:solid;border-width:0 14px 14px 0;border-color:transparent #cfc4ad #1d1a17 transparent;transform:scale(0);transform-origin:0 100%;transition:transform .16s ease-out}
 .fita-virgem .selo{background:repeating-linear-gradient(90deg,transparent 0 13px,#9fb0c8 13px 14px) 7px 0 var(--card)}
 .fita-virgem .selo-nome{grid-column:1/-1;justify-self:center;font:600 1.9rem/1 var(--hand);text-transform:none;color:var(--blue);padding-top:14px}
 
