@@ -269,6 +269,7 @@ const translations = {
     "about.p4":"Quando pego um projeto, meu objetivo não é simplesmente terminar a edição. É fazer com que ela pareça inevitável, como se cada escolha tivesse exatamente um motivo para existir.",
     "about.quote":"“Você cria. Eu cuido do resto.”",
     "about.st1":"PARCERIAS","about.st2":"ALCANÇADOS","about.st3":"DE CUIDADO",
+    "clap.scene":"CENA","clap.dir":"DIREÇÃO","ml.head":"NOVA CONVERSA","ml.hi":"Oi, Eliseu! Meu nome é","ml.ch":"e meu canal é","ml.need":"Estou precisando de","ml.mail":"Pode me responder em","ml.phone":"ou no WhatsApp",
     "faq.eyebrow":"REF: EL-08 · MANUAL DO CLIENTE","faq.title":"Perguntas frequentes","faq.page":"PÁGINA 07",
     "faq.q1":"Como funciona a cobrança?","faq.a1":"A cobrança é feita por <strong>valor fixo por projeto</strong>, combinado no briefing. Para projetos maiores, também trabalho por hora editada.",
     "faq.q2":"Qual é o prazo de entrega?","faq.a2":"Vídeos longos saem em até <strong>3 a 10 dias úteis</strong> após o recebimento do material. Shorts e Reels em até <strong>4 dias úteis</strong>. Motion e identidade combinamos no briefing. Artes, thumbnails e sprites de 4 a 14 dias após a confirmação do pagamento.",
@@ -367,6 +368,7 @@ const translations = {
     "about.p4":"When I take on a project, my goal isn't just to finish the edit. It's to make it feel inevitable, as if every choice had exactly one reason to exist.",
     "about.quote":"“You create. I handle the rest.”",
     "about.st1":"PARTNERSHIPS","about.st2":"REACHED","about.st3":"OF CARE",
+    "clap.scene":"SCENE","clap.dir":"DIRECTOR","ml.head":"NEW CONVERSATION","ml.hi":"Hi Eliseu! My name is","ml.ch":"and my channel is","ml.need":"I need","ml.mail":"You can reply to","ml.phone":"or on WhatsApp",
     "faq.eyebrow":"REF: EL-08 · CLIENT MANUAL","faq.title":"Frequently asked questions","faq.page":"PAGE 07",
     "faq.q1":"How does pricing work?","faq.a1":"Pricing is a <strong>fixed rate per project</strong>, agreed on during the briefing. For larger projects I can also work hourly.",
     "faq.q2":"What's the turnaround time?","faq.a2":"Long videos ship in <strong>3 to 10 business days</strong> after I receive the footage. Shorts and Reels within <strong>4 business days</strong>. Motion and identity projects depend on the briefing. Art, thumbnails and sprites take 4 to 14 days after payment is confirmed.",
@@ -1014,19 +1016,7 @@ function closeModal(){
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
 
 /* ---------- FAQ ---------- */
-function initFaq(){
-  document.querySelectorAll('.fq-q').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const item = btn.closest('.fq');
-      const open = item.classList.contains('open');
-      document.querySelectorAll('.fq').forEach(i=>{
-        i.classList.remove('open');
-        i.querySelector('.fq-q').setAttribute('aria-expanded','false');
-      });
-      if(!open){ item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
-    });
-  });
-}
+function initFaq(){ /* a conversa do FAQ fica em v2.js */ }
 
 /* ---------- FORM ----------
    Envia via fetch (fica na mesma página) e troca o formulário por um
@@ -1063,6 +1053,7 @@ function initForm(){
 
   form.addEventListener('submit', async (e)=>{
     e.preventDefault();
+    if(!form.reportValidity()) return;
     /* mantém o texto original do botão visível; só liga o spinner ao lado */
     btn.disabled = true;
     btn.classList.add('loading');

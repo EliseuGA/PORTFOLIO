@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07070C">
+<meta name="theme-color" content="#17130F">
 <meta name="description" content="eliseu. Arquivo pessoal de um editor de vídeo obcecado por contar histórias. Documentários, motion e conteúdo para YouTube.">
 
 <!-- Open Graph (preview em Discord, WhatsApp, Facebook, LinkedIn) -->
@@ -29,7 +29,8 @@
 <!-- FAVICON = a fita MiniDV, ícone da marca -->
 <link rel="icon" type="image/png" href="img/favicon_eliseu.png">
 <link rel="shortcut icon" type="image/png" href="img/favicon_eliseu.png">
-<link rel="apple-touch-icon" href="img/favicon_eliseu.png">
+<link rel="apple-touch-icon" href="img/apple_eliseu.png">
+<link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Pular para o conteúdo / Skip to content</a>
@@ -50,7 +51,7 @@
 <!-- REGISTRO DE ACESSO -->
 <div id="boot">
   <div class="acard">
-    <div class="acard-band"><img class="dvicon-img" src="img/avatar_eliseu.png" alt=""> ARQUIVO ELISEU.</div>
+    <div class="acard-band"><img class="dvicon-img" src="img/logo_eliseu.png" alt=""> ARQUIVO ELISEU.</div>
     <div class="acard-body">
       REGISTRO DE ACESSO<br>
       VISITANTE Nº <b id="visId">----</b><br>
@@ -63,7 +64,7 @@
 
 <!-- BARRA DO ARQUIVO -->
 <header class="taskbar" id="taskbar">
-  <a href="#inicio" class="tb-start"><img class="dvicon-img" src="img/avatar_eliseu.png" alt="">eliseu<span>.</span></a>
+  <a href="#inicio" class="tb-start"><img class="nav-logo" src="img/logo_eliseu_adesivo.png" alt="eliseu."></a>
   <nav class="tb-mid">
     <a href="#trabalhos" class="tb-btn" data-i18n="nav.port">INVENTÁRIO</a>
     <a href="#servicos" class="tb-btn" data-i18n="nav.serv">GAVETA</a>
@@ -101,12 +102,6 @@
 
 <!-- A MESA DO EDITOR -->
 <section class="hero" id="inicio">
-  <div class="band" style="top:32%;--rot:-14deg;--h:110px;--op:.12"></div>
-  <div class="band aero" style="top:52%;--rot:-14deg;--h:34px;--op:.10"></div>
-  <div class="band ink" style="top:12%;--rot:-14deg;--h:10px;--op:.08"></div>
-  <span class="spark" style="top:16%;left:6%;--sz:52px"></span>
-  <span class="spark amber" style="top:64%;left:3%;--sz:34px;animation-duration:18s"></span>
-  <span class="spark aero" style="top:22%;right:8%;--sz:30px;animation-duration:16s"></span>
   <div class="coffee" style="top:30%;right:14%;--sz:120px"></div>
 
   <!-- BILHETE COM A VIDA REAL - impossível de copiar -->
@@ -121,11 +116,7 @@
   </div>
 
   <p class="hero-eyebrow" data-i18n="hero.eyebrow">Editor de Vídeo · Motion Designer · Documentarista</p>
-  <h1 class="hero-h1"><img src="img/logo_eliseu.png" alt="eliseu." width="900" height="637"></h1>
-  <div class="idlabel">
-    <div class="idlabel-band">ELISEU. · ARQUIVO GERAL</div>
-    <div class="idlabel-body" data-i18n="hero.label">ITEM Nº 001 · EM ATIVIDADE · ARQUIVO INICIADO EM 2022</div>
-  </div>
+  <h1 class="hero-h1"><img src="img/logo_eliseu_adesivo.png" alt="eliseu."></h1>
 
   <div class="crt-zone">
     <div class="crt">
@@ -173,13 +164,10 @@
 <!-- TARJA DO ACERVO -->
 <div class="tape"><div class="tape-track" id="tapeTrack"></div></div>
 
-<div class="torn" style="--pv:#07070C;--nx:#002DEC"></div>
+<div class="gaffer" aria-hidden="true"><div class="gaffer-run"><span>EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span>DOCUMENTÁRIO</span><b>●</b><span>EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span>DOCUMENTÁRIO</span><b>●</b><span>EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span>DOCUMENTÁRIO</span><b>●</b><span>EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span>DOCUMENTÁRIO</span><b>●</b></div></div>
 
 <!-- INVENTÁRIO - caixa de mídias (kraft) -->
 <section id="trabalhos" class="portfolio lazy-sec">
-  <div class="ghost light" style="top:10px;right:-40px" aria-hidden="true">INVENTÁRIO</div>
-  <span class="spark" style="top:8%;right:4%;--sz:36px"></span>
-  <span class="spark paperc" style="bottom:6%;left:3%;--sz:26px;animation-duration:15s"></span>
 
   <div class="sec-head">
     <span class="eyebrow" data-i18n="port.eyebrow">REF: EL-01 · INVENTÁRIO DE MÍDIAS</span>
@@ -208,7 +196,7 @@
   <div id="cat-shorts" class="cat"><div class="vgrid sgrid"></div></div>
 </section>
 
-  <div class="torn" style="--pv:#002DEC;--nx:#07070C"></div>
+  <div class="torn" style="--pv:#C2A06E;--nx:#17130F"></div>
 
 <div id="imgModal" class="modal" role="dialog" aria-modal="true">
   <button class="modal-x" onclick="closeModal()" aria-label="Fechar">&times;</button>
@@ -258,39 +246,57 @@
 
 <!-- PROTOCOLO DE PRODUÇÃO -->
 <section class="process lazy-sec crop">
-  <div class="ghost" style="top:20px;left:-20px" aria-hidden="true">PROTOCOLO</div>
-  <span class="spark" style="top:14%;right:6%;--sz:38px"></span>
   <div class="coffee" style="bottom:12%;left:8%;--sz:100px"></div>
-  <div class="clipn" style="top:30px;left:2vw;--tilt:-4deg" data-i18n-html="deco.n1"><b>EXTRA!</b> Editor local transforma bruto em ouro puro.</div>
 
   <div class="sec-head">
     <span class="eyebrow" data-i18n="proc.eyebrow">REF: EL-04 · PROTOCOLO DE PRODUÇÃO</span>
     <h2 data-i18n="proc.title">Como trabalharemos juntos?</h2>
     <p class="sec-sub" data-i18n="proc.sub">Do primeiro "oi" até o arquivo na sua mão.</p>
   </div>
-  <div class="doc">
-    <span class="staple" style="top:-4px;left:40px;--tilt:-8deg"></span>
-    <span class="staple" style="top:-4px;left:70px;--tilt:5deg"></span>
-    <div class="doc-head">
-      <span><b>DOC:</b> PROTOCOLO_PADRAO.pdf</span>
-      <span><b>PÁG:</b> 01/01</span>
-      <span><b>REV:</b> 04 · <span class="modtag">mod: 01/2026</span></span>
-    </div>
-    <div class="doc-item"><span class="doc-check"></span><div><h3><span class="n">§01</span><span data-i18n="proc.s1.t">Briefing</span></h3><p data-i18n="proc.s1.d">Você me conta sua ideia e o que quer transmitir. Quanto mais eu entender do seu canal, melhor o corte final.</p></div></div>
-    <div class="doc-item"><span class="doc-check"></span><div><h3><span class="n">§02</span><span data-i18n="proc.s2.t">Edição</span></h3><p data-i18n="proc.s2.d">Mergulho no material bruto. Cada corte, cada música e cada efeito marcam sua presença.</p></div></div>
-    <div class="doc-item"><span class="doc-check"></span><div><h3><span class="n">§03</span><span data-i18n="proc.s3.t">Revisão</span></h3><p data-i18n="proc.s3.d">Você assiste, aponta o que quer ajustar, e eu faço acontecer.</p></div></div>
-    <div class="doc-item"><span class="doc-check"></span><div><h3><span class="n">§04</span><span data-i18n="proc.s4.t">Entrega</span></h3><p data-i18n="proc.s4.d">Arquivo em alta qualidade, saindo direto do forno. Pronto pra postar, pronto pra crescer.</p></div></div>
-    <span class="stampink abs" style="--tilt:-6deg" data-i18n="proc.stamp">Protocolo padrão</span>
+  <div class="claps">
+    <article class="clap c1" tabindex="0">
+      <div class="clap-arm" aria-hidden="true"></div>
+      <div class="clap-hinge" aria-hidden="true"></div>
+      <div class="clap-slate">
+        <div class="clap-meta"><span><i data-i18n="clap.scene">CENA</i><b>01</b></span><span><i>TAKE</i><b>1</b></span><span><i data-i18n="clap.dir">DIREÇÃO</i><b>ELI</b></span></div>
+        <h3 data-i18n="proc.s1.t">Briefing</h3>
+        <p data-i18n="proc.s1.d">Você me conta sua ideia e o que quer transmitir. Quanto mais eu entender do seu canal, melhor o corte final.</p>
+      </div>
+    </article>
+    <article class="clap c2" tabindex="0">
+      <div class="clap-arm" aria-hidden="true"></div>
+      <div class="clap-hinge" aria-hidden="true"></div>
+      <div class="clap-slate">
+        <div class="clap-meta"><span><i data-i18n="clap.scene">CENA</i><b>02</b></span><span><i>TAKE</i><b>1</b></span><span><i data-i18n="clap.dir">DIREÇÃO</i><b>ELI</b></span></div>
+        <h3 data-i18n="proc.s2.t">Edição</h3>
+        <p data-i18n="proc.s2.d">Mergulho no material bruto. Cada corte, cada música e cada efeito marcam sua presença.</p>
+      </div>
+    </article>
+    <article class="clap c3" tabindex="0">
+      <div class="clap-arm" aria-hidden="true"></div>
+      <div class="clap-hinge" aria-hidden="true"></div>
+      <div class="clap-slate">
+        <div class="clap-meta"><span><i data-i18n="clap.scene">CENA</i><b>03</b></span><span><i>TAKE</i><b>1</b></span><span><i data-i18n="clap.dir">DIREÇÃO</i><b>ELI</b></span></div>
+        <h3 data-i18n="proc.s3.t">Revisão</h3>
+        <p data-i18n="proc.s3.d">Você assiste, aponta o que quer ajustar, e eu faço acontecer.</p>
+      </div>
+    </article>
+    <article class="clap c4" tabindex="0">
+      <div class="clap-arm" aria-hidden="true"></div>
+      <div class="clap-hinge" aria-hidden="true"></div>
+      <div class="clap-slate">
+        <div class="clap-meta"><span><i data-i18n="clap.scene">CENA</i><b>04</b></span><span><i>TAKE</i><b>1</b></span><span><i data-i18n="clap.dir">DIREÇÃO</i><b>ELI</b></span></div>
+        <h3 data-i18n="proc.s4.t">Entrega</h3>
+        <p data-i18n="proc.s4.d">Arquivo em alta qualidade, saindo direto do forno. Pronto pra postar, pronto pra crescer.</p>
+      </div>
+    </article>
   </div>
 </section>
 
-<div class="torn" style="--pv:#07070C;--nx:#001470"></div>
+<div class="torn" style="--pv:#17130F;--nx:#3E4A42"></div>
 
 <!-- GAVETA DE PROJETOS - serviços -->
 <section id="servicos" class="services lazy-sec">
-  <div class="ghost light" style="bottom:0;right:-30px" aria-hidden="true">GAVETA 02</div>
-  <span class="spark amber" style="top:10%;left:3%;--sz:40px"></span>
-  <span class="spark aero" style="bottom:8%;right:4%;--sz:26px;animation-duration:14s"></span>
 
   <div class="sec-head">
     <span class="eyebrow" data-i18n="sv.eyebrow">REF: EL-05 · GAVETA DE PROJETOS</span>
@@ -354,13 +360,10 @@
   </div>
 </section>
 
-<div class="torn" style="--pv:#001470;--nx:#F6E4D2"></div>
+<div class="torn" style="--pv:#3E4A42;--nx:#E2D7C1"></div>
 
 <!-- CORRESPONDÊNCIA RECEBIDA -->
 <section class="testimonials lazy-sec crop">
-  <div class="ghost" style="top:10px;right:-60px" aria-hidden="true">CARTAS</div>
-  <div class="band" style="bottom:24%;--rot:-14deg;--h:50px;--op:.06"></div>
-  <span class="spark" style="top:16%;left:4%;--sz:32px"></span>
   <div class="clipn" style="top:90px;right:2vw;--tilt:4deg" data-i18n-html="deco.wanted"><b>Procurado</b> Editor que faz história. Recompensa: 1 inscrição.</div>
 
   <div class="sec-head">
@@ -382,9 +385,6 @@
   <img class="about-collage pin" src="img/alfinete_1.png" alt="" aria-hidden="true">
   <img class="about-collage vinyl" src="img/disco.png" alt="" aria-hidden="true">
   <img class="about-collage dice" src="img/dado.png" alt="" aria-hidden="true">
-  <div class="ghost" style="bottom:-10px;left:-20px" aria-hidden="true">FICHA</div>
-  <div class="band" style="top:20%;--rot:-14deg;--h:80px;--op:.08"></div>
-  <span class="spark aero" style="top:12%;right:6%;--sz:36px"></span>
   <div class="clipn" style="bottom:80px;right:2vw;--tilt:-3deg" data-i18n-html="deco.n2"><b>VIRAL!</b> Vídeo estoura da noite pro dia; edição leva o crédito.</div>
 
   <div class="about-grid">
@@ -395,7 +395,6 @@
         <span class="tapefix" style="--tilt:-3deg"></span>
         <img src="img/hello_eliseu.png" alt="Hello, my name is eliseu.">
       </div>
-      <div class="about-hn"><span class="handnote" data-i18n="about.note">qualidade &gt; quantidade.<br>sempre.</span></div>
     </div>
     <div class="file">
       <span class="staple" style="top:-4px;left:50px;--tilt:-7deg"></span>
@@ -426,7 +425,6 @@
 
 <!-- MANUAL DO CLIENTE -->
 <section class="faq lazy-sec crop">
-  <span class="spark amber" style="bottom:10%;left:4%;--sz:30px"></span>
   <div class="faq-in">
     <img class="faq-mascote" src="img/cadeirante_confuso.png" alt="">
     <div class="sec-head"><span class="eyebrow" data-i18n="faq.eyebrow">REF: EL-08 · MANUAL DO CLIENTE</span><h2 data-i18n="faq.title">Perguntas frequentes</h2></div>
@@ -445,10 +443,8 @@
 
 <!-- NOVO BRIEFING -->
 <section id="contato" class="contact crop">
-  <div class="ghost" style="top:20px;right:-40px" aria-hidden="true">BRIEFING</div>
-  <div class="band" style="top:60%;--rot:-14deg;--h:70px;--op:.07"></div>
-  <span class="spark" style="bottom:12%;left:3%;--sz:36px"></span>
 
+  <div class="campo" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/bg_campo.jpg" id="campoVideo"><source src="videos/bg_campo.mp4" type="video/mp4"></video></div>
   <div class="contact-in">
     <div class="contact-l">
       <span class="eyebrow" data-i18n="ct.eyebrow">REF: EL-09 · NOVO BRIEFING</span>
@@ -466,46 +462,29 @@
     </div>
 
     <form class="brief" id="contactForm" action="https://formspree.io/f/maqvenky" method="POST" novalidate>
-      <div class="brief-head">
-        <span><b>DOC:</b> NOVO_BRIEFING.doc</span>
-        <span><b>Nº:</b> <span id="briefNo">EL-----</span></span>
-        <div class="brief-success" id="briefSuccess" hidden></div>
-      </div>
+      <div class="brief-head"><span><i class="rec"></i><span data-i18n="ml.head">NOVA CONVERSA</span></span><span id="briefNo">EL-----</span></div>
       <div class="brief-body">
-      <div class="frow">
-        <div class="ff"><label for="nome" data-i18n="form.name">Seu nome</label><input type="text" id="nome" name="nome" placeholder="João Silva" required autocomplete="name"></div>
-        <div class="ff"><label for="canal" data-i18n="form.channel">Canal / Marca</label><input type="text" id="canal" name="canal" placeholder="@seucanal" autocomplete="off"></div>
-      </div>
-      <div class="frow">
-        <div class="ff"><label for="email" data-i18n="form.email">Seu e-mail</label><input type="email" id="email" name="email" placeholder="voce@email.com" required autocomplete="email"></div>
-        <div class="ff"><label for="telefone" data-i18n="form.phone">Telefone / WhatsApp</label><input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" autocomplete="tel"></div>
-      </div>
-      <div class="ff"><label for="servico" data-i18n="form.service">Qual pasta abrir?</label>
-        <select id="servico" name="servico" required>
-          <option value="" disabled selected data-i18n="form.select">Selecione um serviço</option>
-          <option data-i18n="form.o1">Edição de vídeos longos</option>
-          <option data-i18n="form.o2">Edição de Shorts / Reels</option>
-          <option data-i18n="form.o3">Motion Graphics / Intro</option>
-          <option data-i18n="form.o4">Thumbnail / Arte</option>
-          <option data-i18n="form.o5">Pacote completo</option>
-          <option data-i18n="form.o6">Outro</option>
-        </select>
-      </div>
-      <div class="ff"><label for="mensagem" data-i18n="form.msg">Descreva o projeto</label><textarea id="mensagem" name="mensagem" rows="5" placeholder="Estilo do canal, referências, frequência de vídeos, prazo…" required></textarea></div>
-      <div class="ff-consent">
+        <p class="ml"><span data-i18n="ml.hi">Oi, Eliseu! Meu nome é</span>
+          <label class="sr" for="nome" data-i18n="form.name">Seu nome</label><input type="text" id="nome" name="nome" placeholder="João Silva" required autocomplete="name">
+          <span data-i18n="ml.ch">e meu canal é</span>
+          <label class="sr" for="canal" data-i18n="form.channel">Canal / Marca</label><input type="text" id="canal" name="canal" placeholder="@seucanal" autocomplete="off"></p>
+        <fieldset class="chips"><legend data-i18n="ml.need">Estou precisando de</legend><label class="chip"><input type="radio" name="servico" value="Edição de vídeos longos" required><span data-i18n="form.o1">Edição de vídeos longos</span></label><label class="chip"><input type="radio" name="servico" value="Edição de Shorts / Reels" required><span data-i18n="form.o2">Edição de Shorts / Reels</span></label><label class="chip"><input type="radio" name="servico" value="Motion Graphics / Intro" required><span data-i18n="form.o3">Motion Graphics / Intro</span></label><label class="chip"><input type="radio" name="servico" value="Thumbnail / Arte" required><span data-i18n="form.o4">Thumbnail / Arte</span></label><label class="chip"><input type="radio" name="servico" value="Pacote completo" required><span data-i18n="form.o5">Pacote completo</span></label><label class="chip"><input type="radio" name="servico" value="Outro" required><span data-i18n="form.o6">Outro</span></label></fieldset>
+        <p class="ml"><span data-i18n="ml.mail">Pode me responder em</span>
+          <label class="sr" for="email" data-i18n="form.email">Seu e-mail</label><input type="email" id="email" name="email" placeholder="voce@email.com" required autocomplete="email">
+          <span data-i18n="ml.phone">ou no WhatsApp</span>
+          <label class="sr" for="telefone" data-i18n="form.phone">Telefone / WhatsApp</label><input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" autocomplete="tel"></p>
+        <label class="ml-lbl" for="mensagem" data-i18n="form.msg">Descreva o projeto</label>
+        <textarea id="mensagem" name="mensagem" rows="3" placeholder="Estilo do canal, referências, frequência de vídeos, prazo…" required></textarea>
+        <div class="ff-consent">
         <input type="checkbox" id="consent" name="consent" required>
         <label for="consent" data-i18n-html="form.consent">Li e aceito os <a href="#" data-legal="terms">Termos de Uso</a> e a <a href="#" data-legal="privacy">Política de Privacidade</a>.</label>
       </div>
-      <button type="submit" class="btn3d fbtn" id="submitBtn"><span class="btn-spinner" aria-hidden="true"></span><span data-i18n="form.submit">Protocolar briefing</span></button>
+        <button type="submit" class="btn3d fbtn" id="submitBtn"><span class="btn-spinner" aria-hidden="true"></span><span data-i18n="form.submit">Protocolar briefing</span></button>
       <p class="form-error" id="formError" role="alert" hidden data-i18n="form.error">Não deu pra enviar agora. Tenta de novo em instantes, ou manda direto pelo WhatsApp.</p>
       <p class="fnote" data-i18n="form.note">Sem spam. Sem robô. Só eu do outro lado.</p>
       </div>
     </form>
-  </div>
-
-  <div class="mascote-zone">
-    <div class="bubble mascote-bubble" id="mascoteBubble" data-i18n="ct.mascoteBubble">Vamos fazer HISTÓRIA juntos?</div>
-    <img class="contact-mascote" id="contactMascote" src="img/personagem_eliseu.png" alt="Personagem do Eliseu de chapéu de palha, clique!">
+    <div class="brief-success" id="briefSuccess" hidden></div>
   </div>
 </section>
 
@@ -516,7 +495,7 @@
   <div class="footer-arch">
     <div class="footer-arch-in">
       <div>
-        <div class="fa-title"><img class="dvicon-img" src="img/avatar_eliseu.png" alt=""> <span data-i18n="fa.title">Arquivo eliseu.</span></div>
+        <div class="fa-title"><img class="dvicon-img" src="img/logo_eliseu.png" alt=""> <span data-i18n="fa.title">Arquivo eliseu.</span></div>
         <p class="fa-sub" data-i18n="fa.sub">Um acervo pessoal de vídeos, artes e documentos de produção. Ainda em expansão. O visitante recebeu autorização temporária para explorar.</p>
       </div>
       <div class="fa-ledger">
@@ -530,7 +509,7 @@
   </div>
   <div class="footer">
     <div class="footer-brand">
-      <img src="img/avatar_eliseu.png" alt="">
+      <img src="img/logo_eliseu.png" alt="">
       <span>© 2026 ELISEU. · <span data-i18n="footer.end">FIM DO ARQUIVO</span></span>
     </div>
     <div class="footer-legal">
@@ -607,5 +586,6 @@
 </footer>
 
 <script src="js/script.js"></script>
+<script src="js/v2.js"></script>
 </body>
 </html>
