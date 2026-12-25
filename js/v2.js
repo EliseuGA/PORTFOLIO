@@ -28,32 +28,31 @@
   const list=$('.faq-list');
   if(list){
     const w=document.createElement('div'); w.className='msn';
-    w.innerHTML='<div class="msn-bar"><span>eliseu. (online)</span><em aria-hidden="true">_□×</em></div><div class="msn-main"><div class="msn-side"><img src="img/cadeirante_confuso.webp" alt=""><p class="on">● online</p><button type="button">Chamar atenção</button></div><div class="msn-log" role="log" aria-live="polite"></div></div>';
+    w.innerHTML='<div class="msn-bar"><span>eliseu. (online)</span><em aria-hidden="true">_□×</em></div><div class="msn-main"><div class="msn-side"><img src="img/cadeirante_confuso.webp" alt=""><p class="on">● online</p><button type="button" data-i18n="msn.nudge">Chamar atenção</button></div><div class="msn-log" role="log" aria-live="polite"></div></div>';
     list.before(w); w.appendChild(list);
     const log=w.querySelector('.msn-log');
     const say=(cls,html)=>{const m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;log.appendChild(m);log.scrollTo({top:log.scrollHeight,behavior:still()?'auto':'smooth'});return m;};
-    const en=()=>document.documentElement.lang.startsWith('en');
-    say('eli','E aí! Escolhe uma pergunta aqui embaixo que eu respondo.').dataset.hi='1';
+    /* cada fala leva a chave da tradução: ao trocar o idioma, a conversa inteira troca junto */
+    const line=k=>`<span data-i18n="${k}">${translations[currentLang][k]}</span>`;
+    say('eli',line('msn.hi'));
     w.querySelector('.msn-side button').addEventListener('click',()=>{
       w.classList.remove('nudge'); void w.offsetWidth; if(!still()) w.classList.add('nudge');
-      say('eli',en()?'You got my attention. Ask away!':'Opa, tô aqui! Manda.');
+      say('eli',line('msn.here'));
     });
     let busy=false;
     list.querySelectorAll('.fq-q').forEach(b=>b.addEventListener('click',()=>{
       if(busy) return; busy=true;
       const item=b.closest('.fq'); item.classList.add('asked');
-      say('me',b.querySelector('[data-i18n]').innerHTML);
+      const q=b.querySelector('[data-i18n]').dataset.i18n; say('me',line(q));
       const t=say('eli typing','•••');
-      setTimeout(()=>{t.remove();say('eli',item.querySelector('.fq-a p').innerHTML);busy=false;},still()?0:750);
+      setTimeout(()=>{t.remove();say('eli',line(q.replace('.q','.a')));busy=false;},still()?0:750);
     }));
-    new MutationObserver(()=>{const hi=log.querySelector('[data-hi]'); if(hi) hi.textContent=en()?'Hey! Pick a question below and I will answer.':'E aí! Escolhe uma pergunta aqui embaixo que eu respondo.';})
-      .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }
 
   /* o site é uma timeline */
-  const parts=[['#inicio','INÍCIO','#FF5800'],['#trabalhos','INVENTÁRIO','#C2A06E'],['.workflow','PROCESSO','#7fb2ff'],['.process','PROTOCOLO','#FFF1E4'],['#servicos','GAVETA','#EFDCA9'],['.testimonials','CARTAS','#d9c7a8'],['#sobre','FICHA','#e0664a'],['.faq','CHAT','#9dbb8b'],['#contato','BRIEFING','#f0b25c']].filter(p=>$(p[0]));
+  const parts=[['#inicio','nle.start','#FF5800'],['#trabalhos','nle.port','#C2A06E'],['.workflow','nle.wf','#7fb2ff'],['.process','nle.proc','#FFF1E4'],['#servicos','nle.serv','#EFDCA9'],['.testimonials','nle.test','#d9c7a8'],['#sobre','nle.about','#e0664a'],['.faq','CHAT','#9dbb8b'],['#contato','BRIEFING','#f0b25c']].filter(p=>$(p[0]));
   const bar=document.createElement('nav'); bar.className='nle'; bar.setAttribute('aria-label','Linha do tempo do site');
-  bar.innerHTML='<div class="nle-tc">00:00:00:00</div><div class="nle-track">'+parts.map(p=>`<button type="button" class="nle-clip" style="--c:${p[2]}">${p[1]}</button>`).join('')+'<i class="nle-head"></i></div>';
+  bar.innerHTML='<div class="nle-tc">00:00:00:00</div><div class="nle-track">'+parts.map(p=>`<button type="button" class="nle-clip" style="--c:${p[2]}"${p[1].includes('.')?` data-i18n="${p[1]}"`:''}>${p[1]}</button>`).join('')+'<i class="nle-head"></i></div>';
   document.body.appendChild(bar);
   const clips=[...bar.querySelectorAll('.nle-clip')], head=bar.querySelector('.nle-head'), tc=bar.querySelector('.nle-tc'), track=bar.querySelector('.nle-track');
   clips.forEach((c,i)=>c.addEventListener('click',()=>$(parts[i][0]).scrollIntoView({behavior:still()?'auto':'smooth'})));
@@ -68,5 +67,6 @@
     tc.textContent=`00:${z(Math.floor(s/60))}:${z(s%60)}:${z(fr%30)}`;
   }
   const ask=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
-  addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); paint();
+  addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); document.addEventListener('cm-lang',ask);
+  applyTranslations(currentLang); paint();
 })();

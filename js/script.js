@@ -75,11 +75,11 @@ const ARCHIVE = {
    e como poster do <video> (evita quadro cinza/preto na troca de clipe).
 ========================================================= */
 const CASE_STUDY = [
-  {f:'Iceberg_8mb.mp4',          poster:'img/posters/Iceberg_8mb_poster.jpg',         tab:'COLD_OPEN.mov',    desc:'gancho de abertura do vídeo',   time:'0:25'},
-  {f:'IntroAMINWAKE_8mb.mp4',    poster:'img/posters/IntroAMINWAKE_8mb_poster.jpg',   tab:'IDENT_CANAL.mov',  desc:'abertura assinatura do canal',  time:'0:29'},
-  {f:'IntroCHINA_8mb.mp4',       poster:'img/posters/IntroCHINA_8mb_poster.jpg',      tab:'ABERTURA_TEMA.mov',desc:'introdução do tema central',    time:'0:30'},
-  {f:'IntroTOPICO1_8mb.mp4',     poster:'img/posters/IntroTOPICO1_8mb_poster.jpg',    tab:'TOPICO_01.mov',    desc:'abertura do primeiro capítulo', time:'1:14'},
-  {f:'JoyceChu_Climax_8mb.mp4',  poster:'img/posters/JoyceChu_Climax_8mb_poster.jpg', tab:'CLIMAX.mov',       desc:'clímax do primeiro ato',        time:'2:12'}
+  {f:'Iceberg_8mb.mp4',          poster:'img/posters/Iceberg_8mb_poster.jpg',         tab:'COLD_OPEN.mov',    desc:{pt:'gancho de abertura do vídeo', en:"the opening hook"},   time:'0:25'},
+  {f:'IntroAMINWAKE_8mb.mp4',    poster:'img/posters/IntroAMINWAKE_8mb_poster.jpg',   tab:'IDENT_CANAL.mov',  desc:{pt:'abertura assinatura do canal', en:"the channel's signature intro"},  time:'0:29'},
+  {f:'IntroCHINA_8mb.mp4',       poster:'img/posters/IntroCHINA_8mb_poster.jpg',      tab:'ABERTURA_TEMA.mov',desc:{pt:'introdução do tema central', en:"introducing the main topic"},    time:'0:30'},
+  {f:'IntroTOPICO1_8mb.mp4',     poster:'img/posters/IntroTOPICO1_8mb_poster.jpg',    tab:'TOPICO_01.mov',    desc:{pt:'abertura do primeiro capítulo', en:"opening of the first chapter"}, time:'1:14'},
+  {f:'JoyceChu_Climax_8mb.mp4',  poster:'img/posters/JoyceChu_Climax_8mb_poster.jpg', tab:'CLIMAX.mov',       desc:{pt:'clímax do primeiro ato', en:"climax of the first act"},        time:'2:12'}
 ];
 
 const REVIEWS = {
@@ -113,10 +113,10 @@ const REVIEW_FEATURED = {
    volta a girar sozinho de onde parou.
 ========================================================= */
 const TESTIMONIALS = [
-  {photo:'img/caioxapoProfile.webp',   name:'caioxapo',  handle:'@caioxapo',  subjectKey:'test.a.s', bodyKey:'test.a', foot:'12 mil views no 2º vídeo',                        year:'2025'},
-  {photo:'img/rapositoProfile.webp',   name:'Raposito',  handle:'@Raposito',  subjectKey:'test.b.s', bodyKey:'test.b', foot:'235 mil inscritos · jul/2026',                     year:'2025'},
-  {photo:'img/aminAvatar.jpg',        name:'Amin Wake', handle:'@aminwake',  subjectKey:'test.d.s', bodyKey:'test.d', foot:'documentário completo',  year:'2026', caseStudy:'amin'},
-  {photo:'img/vonGustoProfile.jpeg',  name:'Von Gusto', handle:'@v0ngusto',  subjectKey:'test.c.s', bodyKey:'test.c', foot:'851 mil views · 1º vídeo do canal',                year:'2025'}
+  {photo:'img/caioxapoProfile.webp',   name:'caioxapo',  handle:'@caioxapo',  subjectKey:'test.a.s', bodyKey:'test.a', foot:'test.a.f',                        year:'2025'},
+  {photo:'img/rapositoProfile.webp',   name:'Raposito',  handle:'@Raposito',  subjectKey:'test.b.s', bodyKey:'test.b', foot:'test.b.f',                     year:'2025'},
+  {photo:'img/aminAvatar.jpg',        name:'Amin Wake', handle:'@aminwake',  subjectKey:'test.d.s', bodyKey:'test.d', foot:'test.d.f',  year:'2026', caseStudy:'amin'},
+  {photo:'img/vonGustoProfile.jpeg',  name:'Von Gusto', handle:'@v0ngusto',  subjectKey:'test.c.s', bodyKey:'test.c', foot:'test.c.f',                year:'2025'}
 ];
 
 /* =========================================================
@@ -231,6 +231,7 @@ const translations = {
     "cs.channelname":"Canal: Amin Wake",
     "cs.channelstats":"236 mil inscritos · 16.901.375 visualizações",
     "wf.eyebrow":"REF: EL-03 · PROVA DE PROCESSO","wf.title":"Do bruto ao luxo","wf.play":"Reproduzir","wf.raw":"BRUTO","wf.edit":"EDITADO",
+    "boot.band":"ARQUIVO ELISEU.","boot.reg":"REGISTRO DE ACESSO","boot.vis":"VISITANTE Nº","boot.date":"DATA:","boot.sector":"SETOR: ACERVO GERAL","boot.stamp":"Acesso autorizado","gaf.long":"EDIÇÃO LONGA","gaf.doc":"DOCUMENTÁRIO","about.access":"<b>ACESSO:</b> PÚBLICO","wf.st":"EXPORTADO","port.fband":"EL-DESTAQUE","test.from":"DE:","test.subj":"ASSUNTO:","test.date":"RECEBIDA:","test.a.f":"12 mil views no 2º vídeo","test.b.f":"235 mil inscritos · jul/2026","test.c.f":"851 mil views · 1º vídeo do canal","test.d.f":"documentário completo","cs.band":"PROJETO EL-CS · AMIN WAKE","cs.role":"cliente · documentário completo","msn.hi":"E aí! Escolhe uma pergunta aqui embaixo que eu respondo.","msn.nudge":"Chamar atenção","msn.here":"Opa, tô aqui! Manda.","nle.start":"INÍCIO","nle.port":"INVENTÁRIO","nle.wf":"PROCESSO","nle.proc":"PROTOCOLO","nle.serv":"GAVETA","nle.test":"CARTAS","nle.about":"FICHA",
     "wf.mod":"0:48 · 16:9 · H.264",
     "inv.cliente":"CLIENTE","inv.origem":"ORIGEM","inv.canal":"Canal próprio","inv.formato":"FORMATO","inv.plataforma":"PLATAFORMA","inv.publicado":"PUBLICADO","inv.pessoal":"Acervo pessoal","inv.particular":"Particular",
     "wf.cap":"O segredo não está no corte. Está na <strong>intenção.</strong>",
@@ -286,7 +287,7 @@ const translations = {
     "faq.q6":"Como envio o material?","faq.a6":"Prefiro receber via <strong>Google Drive ou WeTransfer</strong>. Manda o link com tudo (gravações, áudios, referências) e eu começo assim que a entrada for confirmada.",
     "faq.q7":"E se eu cancelar o projeto?","faq.a7":"<strong>Antes do início:</strong> reembolso integral. <strong>Depois do início, antes da 1ª prévia:</strong> 50% de reembolso. <strong>Depois da 1ª prévia:</strong> sem reembolso. O trabalho já foi feito.",
     "ct.eyebrow":"REF: EL-09 · NOVO BRIEFING","ct.title":"Pronto para adicionar um projeto ao NOSSO arquivo?",
-    "ct.sub":"Preencha o briefing ao lado. Ele entra direto na fila do acervo, respondo em até 24h.",
+    "ct.sub":"Preencha o briefing. Ele entra direto na fila do acervo, respondo em até 24h.",
     "ct.wpp":"WhatsApp","ct.mail":"E-mail","ct.avail":"Arquivo aberto para novos projetos",
     "ct.discordCopied":"copiado! ✓",
     "ct.mascoteBubble":"Vamos fazer HISTÓRIA juntos?",
@@ -311,7 +312,7 @@ const translations = {
     "nav.port":"INVENTORY","nav.serv":"DRAWER","nav.about":"PROFILE","nav.contact":"BRIEFING",
     "hero.eyebrow":"Video Editor · Motion Designer · Documentary Maker",
     "hero.postit":"reminder:<br>make HISTORY.",
-    "hero.label":"ITEM Nº 001 · EM ATIVIDADE · INTERIOR DE SP",
+    "hero.label":"ITEM No. 001 · ACTIVE · SÃO PAULO COUNTRYSIDE",
     "hero.hint":"insert the tape<br>to watch ↙",
     "hero.tapetag":"watch! →",
     "hero.cta":"File a briefing →",
@@ -319,7 +320,7 @@ const translations = {
     "port.sub":"Every item has been catalogued. Tap to play.",
     "port.motion":"Box A · Motion","port.long":"Box B · Long-form","port.shorts":"Box C · Shorts",
     "port.sub.explicativo":"Explainer","port.sub.gameplay":"Gameplay",
-    "port.featured":"CENTERPIECE OF THE ARCHIVE","port.featuredhint":"own production · click to watch","port.mtipo":"TYPE","port.mtipoval":"Authorial documentary","port.mano":"YEAR","port.mdur":"LENGTH","port.mrole":"ROLE","port.mroleval":"Direction and editing",
+    "port.featured":"CENTERPIECE OF THE ARCHIVE","port.featuredhint":"own production · click to watch","port.mtipo":"TYPE","port.mtipoval":"Original documentary","port.mano":"YEAR","port.mdur":"LENGTH","port.mrole":"ROLE","port.mroleval":"Direction and editing",
     "thumb.eyebrow":"REF: EL-02 · PRINTS & ART","thumb.title":"Thumbnails & Art","thumb.sub":"Every thumbnail is built to turn a scroll into a click.",
     "cs.eyebrow":"REF: EL-CS · CASE STUDY",
     "cs.title":"From script to screen",
@@ -331,10 +332,11 @@ const translations = {
     "cs.channelname":"Channel: Amin Wake",
     "cs.channelstats":"236K subscribers · 16,901,375 views",
     "wf.eyebrow":"REF: EL-03 · PROCESS PROOF","wf.title":"From raw to polished","wf.play":"Play","wf.raw":"RAW","wf.edit":"EDITED",
+    "boot.band":"ELISEU. ARCHIVE","boot.reg":"ACCESS LOG","boot.vis":"VISITOR No.","boot.date":"DATE:","boot.sector":"SECTOR: GENERAL ARCHIVE","boot.stamp":"Access granted","gaf.long":"LONG-FORM EDITING","gaf.doc":"DOCUMENTARY","about.access":"<b>ACCESS:</b> PUBLIC","wf.st":"EXPORTED","port.fband":"EL-FEATURED","test.from":"FROM:","test.subj":"SUBJECT:","test.date":"RECEIVED:","test.a.f":"12K views on the 2nd video","test.b.f":"235K subscribers · Jul 2026","test.c.f":"851K views · 1st video on the channel","test.d.f":"full documentary","cs.band":"PROJECT EL-CS · AMIN WAKE","cs.role":"client · full documentary","msn.hi":"Hey! Pick a question below and I'll answer.","msn.nudge":"Nudge","msn.here":"Hey, I'm here! Go ahead.","nle.start":"START","nle.port":"INVENTORY","nle.wf":"PROCESS","nle.proc":"PROTOCOL","nle.serv":"DRAWER","nle.test":"LETTERS","nle.about":"PROFILE",
     "wf.mod":"0:48 · 16:9 · H.264",
     "inv.cliente":"CLIENT","inv.origem":"SOURCE","inv.canal":"My own channel","inv.formato":"FORMAT","inv.plataforma":"PLATFORM","inv.publicado":"PUBLISHED","inv.pessoal":"Personal archive","inv.particular":"Private client",
     "wf.cap":"The secret isn't in the cut. It's in the <strong>intention.</strong>",
-    "proc.eyebrow":"REF: EL-04 · PRODUCTION PROTOCOL","proc.title":"How we'll work together?","proc.sub":"From the first message to the final file in your hands.","proc.stamp":"Protocolo padrão",
+    "proc.eyebrow":"REF: EL-04 · PRODUCTION PROTOCOL","proc.title":"How we'll work together","proc.sub":"From the first message to the final file in your hands.","proc.stamp":"Standard protocol",
     "proc.s1.t":"Briefing","proc.s1.d":"You tell me your idea and what you want to say. The more I understand your channel, the better the final cut.",
     "proc.s2.t":"Editing","proc.s2.d":"I dive into the raw footage. Every cut, track and effect carries your presence.",
     "proc.s3.t":"Review","proc.s3.d":"You watch, point out what to adjust, and I make it happen.",
@@ -350,7 +352,7 @@ const translations = {
     "sv.c.l1":"Dynamic, impactful editing","sv.c.l2":"Cuts synced to the music","sv.c.l3":"Styled subtitles","sv.c.l4":"Optimized 9:16 format",
     "sv.d.t":"Motion + Thumb","sv.d.d":"Your channel's visual identity. Intros, outros, overlays and thumbnails that make the algorithm stop scrolling.","sv.d.props":"TYPE: After Effects + PSD · DELIVERY: editable files",
     "sv.d.l1":"Custom animated intro","sv.d.l2":"End screen / outro","sv.d.l3":"Lower thirds and overlays","sv.d.l4":"Click-optimized thumbnail",
-    "test.eyebrow":"REF: EL-06 · RECEIVED CORRESPONDENCE","test.title":"What they say about me","test.stamp":"Arquivada","test.caseHint":"See the full case study →",
+    "test.eyebrow":"REF: EL-06 · RECEIVED CORRESPONDENCE","test.title":"What they say about me","test.stamp":"Filed","test.caseHint":"See the full case study →",
     "test.a.s":"editing + sprites","test.b.s":"iceberg editing","test.c.s":"channel videos",
     "test.a":"When I saw the editing quality, I didn't think twice before reaching out. The edit got praised by a lot of people, and he also designed my character sprites and thumbnail. Great work!",
     "test.b":"Man, the editing is really good. It's not a topic I'm into, I'm not much of an Analog Horror fan, but the video turned out great. The quality is really good. Congrats!",
@@ -363,8 +365,8 @@ const translations = {
     "a11y.motion":"Animations and effects","a11y.note":"Stops fades, jitter and animated backgrounds. Videos no longer play on their own: they only play when you press play.","a11y.warn":"This archive contains edits with <b>flashes, motion and intense visual effects</b>. If you're sensitive to these or have photosensitive epilepsy, turn off animations below.",
     "hero.warn":"DO NOT REMOVE",
     "port.count":"ARCHIVE EXPANDING · <b>DOZENS OF ITEMS</b> CATALOGUED · 3 BOXES OPEN",
-    "sv.dead":"old projects, tests and versions that fell by the wayside. kept, but off the catalog.","sv.deadstamp":"Arquivado",
-    "about.k1":"Responsible","about.k2":"Specialty","about.v2":"Narrative and cinematic editing","about.k3":"Base","about.v3":"São Paulo countryside, Brazil","about.k4":"Archive started","about.k5":"Status","about.v5":"Active",
+    "sv.dead":"old projects, tests and versions that fell by the wayside. kept, but off the catalog.","sv.deadstamp":"Archived",
+    "about.k1":"Operator","about.k2":"Specialty","about.v2":"Narrative and cinematic editing","about.k3":"Base","about.v3":"São Paulo countryside, Brazil","about.k4":"Archive started","about.k5":"Status","about.v5":"Active",
     "fa.title":"eliseu. Archive","fa.sub":"A personal archive of videos, art and production documents. Still expanding. The visitor was granted temporary authorization to explore.",
     "fa.l1":"Archive status","fa.v1":"ACTIVE","fa.l2":"Started in","fa.l3":"Open media boxes","fa.l4":"Documented","fa.v4":"YEARS OF WORK",
     "about.title":"I'm an editor. A designer.<br>But above all, I'm a <span class=\"signal-txt\">creator.</span>",
@@ -433,7 +435,7 @@ function renderArchive(){
   const gm = document.querySelector('#cat-motion .vgrid');
   const featured = `
     <div class="rec-featured" id="recFeatured">
-      <div class="rf-tag"><span class="rf-band">EL-DESTAQUE</span><span class="rf-fn">INTRO_DOCUMENTARIO_ANJ.mov</span><span class="rf-seal" data-i18n="port.featured">PEÇA CENTRAL DO ACERVO</span></div>
+      <div class="rf-tag"><span class="rf-band" data-i18n="port.fband">EL-DESTAQUE</span><span class="rf-fn">INTRO_DOCUMENTARIO_ANJ.mov</span><span class="rf-seal" data-i18n="port.featured">PEÇA CENTRAL DO ACERVO</span></div>
       <div class="rf-frame">
         <video muted loop controls playsinline preload="none" id="rfVideo" poster="img/previa/destaque.webp"><source data-src="videos/introDocumentarioANJ_destaque.mp4" type="video/mp4"></video>
         <div class="vhs-fx" aria-hidden="true"></div>
@@ -505,6 +507,10 @@ function renderCaseStudy(){
     ).join('');
   });
 }
+function paintCaption(el){
+  const c = CASE_STUDY[el.dataset.clip];
+  if(c) el.innerHTML = `<span><b>${c.tab}</b>: ${c.desc[currentLang]}</span><span>${c.time}</span>`;
+}
 function initCaseStudy(){
   document.querySelectorAll('.case-study').forEach(section=>{
     const carousel = section.querySelector('.cs-carousel');
@@ -521,7 +527,7 @@ function initCaseStudy(){
       video.querySelector('source').setAttribute('src', c.f.indexOf('/')===-1 ? 'videos/'+c.f : c.f);
       video.load();
       if(autoplay) video.play().catch(()=>{ video.muted = true; video.play().catch(()=>{}); });
-      if(caption) caption.innerHTML = `<span><b>${c.tab}</b>: ${c.desc}</span><span>${c.time}</span>`;
+      if(caption) { caption.dataset.clip = i; paintCaption(caption); }
       carousel.querySelectorAll('.cs-clip').forEach(b => b.classList.toggle('active', +b.dataset.i === i));
     }
     video.addEventListener('error', ()=> frame.classList.add('err'));
@@ -550,9 +556,9 @@ function renderTestimonials(){
     <article class="letter${t.caseStudy ? ' letter-case' : ''}"${caseAttrs}>
       <span class="staple" style="top:-4px;left:24px;--tilt:${i%2===0?-6:5}deg"></span>
       <div class="photo"><img loading="lazy" src="${t.photo}" alt="${t.name}"></div>
-      <div class="letter-head">DE: <b>${t.name}</b> · ${t.handle}<br>ASSUNTO: <b data-i18n="${t.subjectKey}"></b><br>RECEBIDA: <b>${t.year}</b></div>
+      <div class="letter-head"><span data-i18n="test.from"></span> <b>${t.name}</b> · ${t.handle}<br><span data-i18n="test.subj"></span> <b data-i18n="${t.subjectKey}"></b><br><span data-i18n="test.date"></span> <b>${t.year}</b></div>
       <div class="letter-body" data-i18n="${t.bodyKey}"></div>
-      <div class="letter-foot"><span>${t.foot}</span><span class="stampink" style="--tilt:-4deg" data-i18n="test.stamp">Arquivada</span></div>
+      <div class="letter-foot"><span data-i18n="${t.foot}"></span><span class="stampink" style="--tilt:-4deg" data-i18n="test.stamp">Arquivada</span></div>
       ${caseHint}
     </article>`;
   }).join('');
@@ -613,7 +619,7 @@ function initCorrCarousel(){
   function buildDots(){
     if(!dotsWrap) return;
     dotsWrap.innerHTML = TESTIMONIALS.map((_, i) =>
-      `<button class="corr-dot${i===0?' active':''}" data-i="${i}" type="button" aria-label="Ir para depoimento ${i+1}"></button>`
+      `<button class="corr-dot${i===0?' active':''}" data-i="${i}" type="button" aria-label="${attrText('Ir para depoimento '+(i+1))}"></button>`
     ).join('');
     dotsWrap.addEventListener('click', e=>{
       const btn = e.target.closest('.corr-dot');
@@ -664,7 +670,7 @@ function renderReviews(){
           <img class="rev-avatar" src="img/aminAvatar.jpg" alt="Amin Wake">
           <div>
             <div class="rev-name">Amin Wake</div>
-            <div class="rev-role">cliente · documentário completo</div>
+            <div class="rev-role">${translations[currentLang]['cs.role']}</div>
           </div>
         </div>
         <p>“${REVIEW_FEATURED[currentLang]}”</p>
@@ -677,6 +683,34 @@ function renderReviews(){
 }
 
 /* ---------- I18N ---------- */
+/* Atributos (rótulos de leitor de tela, textos alternativos, exemplos dos campos).
+   Troca pelo valor atual, então vale também para o que o JS cria depois. */
+const ATTR_EN = {
+  'Acessibilidade':'Accessibility','Aviso de acessibilidade':'Accessibility notice','Fechar':'Close',
+  'Personagem fazendo sinal de pare':'Character making a stop gesture','Prévia do showreel':'Showreel preview',
+  'Pausar':'Pause','Tocar':'Play','Reproduzir':'Play video','Volume da TV':'TV volume',
+  'Inserir a fita do showreel':'Insert the showreel tape','Fita de vídeo SHOWREEL 2026':'SHOWREEL 2026 video tape',
+  'Vídeo do YouTube':'YouTube video','Arte expandida':'Enlarged artwork','Ampliar o comparativo':'Enlarge the comparison',
+  'Janela do Windows Media Player':'Windows Media Player window','Comparativo em tela cheia':'Full-screen comparison',
+  'Voltar 5 segundos':'Back 5 seconds','Avançar 5 segundos':'Forward 5 seconds','Reproduzir/Pausar':'Play/Pause','Mudo':'Mute',
+  'Cartão de memória arquivado':'Archived memory card','Depoimento anterior':'Previous letter','Próximo depoimento':'Next letter',
+  'Ir para depoimento 1':'Go to letter 1','Ir para depoimento 2':'Go to letter 2','Ir para depoimento 3':'Go to letter 3','Ir para depoimento 4':'Go to letter 4',
+  'Amin Wake: ver estudo de caso completo':'Amin Wake: see the full case study',
+  'João Silva':'John Smith','@seucanal':'@yourchannel','voce@email.com':'you@email.com',
+  'Estilo do canal, referências, frequência de vídeos, prazo…':'Channel style, references, how often you post, deadline…',
+  'Nota escondida do rodapé':'Hidden footer note','Linha do tempo do site':'Site timeline'
+};
+const ATTR_PT = Object.fromEntries(Object.entries(ATTR_EN).map(([pt,en])=>[en,pt]));
+function attrText(pt){ return currentLang==='en' ? (ATTR_EN[pt] || pt) : pt; }
+function translateAttrs(lang){
+  const map = lang==='en' ? ATTR_EN : ATTR_PT;
+  document.querySelectorAll('[aria-label],[alt],[placeholder],[title]').forEach(el=>{
+    ['aria-label','alt','placeholder','title'].forEach(a=>{
+      const to = map[el.getAttribute(a)];
+      if(to) el.setAttribute(a, to);
+    });
+  });
+}
 function applyTranslations(lang){
   const t = translations[lang];
   if(!t) return;
@@ -690,6 +724,9 @@ function applyTranslations(lang){
   });
   document.documentElement.setAttribute('lang', lang==='pt'?'pt-BR':'en');
   document.documentElement.setAttribute('data-lang', lang);
+  translateAttrs(lang);
+  document.querySelectorAll('.cs-caption[data-clip]').forEach(paintCaption);
+  document.dispatchEvent(new CustomEvent('cm-lang', {detail: lang}));
 }
 function toggleLang(){
   currentLang = currentLang==='pt' ? 'en' : 'pt';
@@ -771,11 +808,11 @@ function initBoot(){
 function initChrome(){
   const tbSection = document.getElementById('tbSection');
   const sections = [
-    {id:'inicio', label:'EL-00 · MESA'},
-    {id:'trabalhos', label:'EL-01 · INVENTÁRIO'},
-    {id:'servicos', label:'EL-05 · GAVETA'},
-    {id:'sobre', label:'EL-07 · FICHA'},
-    {id:'contato', label:'EL-09 · BRIEFING'}
+    {id:'inicio', label:{pt:'EL-00 · MESA', en:'EL-00 · DESK'}},
+    {id:'trabalhos', label:{pt:'EL-01 · INVENTÁRIO', en:'EL-01 · INVENTORY'}},
+    {id:'servicos', label:{pt:'EL-05 · GAVETA', en:'EL-05 · DRAWER'}},
+    {id:'sobre', label:{pt:'EL-07 · FICHA', en:'EL-07 · PROFILE'}},
+    {id:'contato', label:{pt:'EL-09 · BRIEFING', en:'EL-09 · BRIEFING'}}
   ];
   let ticking = false;
   function onScroll(){
@@ -784,11 +821,12 @@ function initChrome(){
       const el = document.getElementById(s.id);
       if(el && el.getBoundingClientRect().top < 140) current = s.label;
     });
-    tbSection.textContent = current;
+    tbSection.textContent = current[currentLang];
     ticking = false;
   }
   window.addEventListener('scroll', ()=>{ if(!ticking){requestAnimationFrame(onScroll);ticking=true} }, {passive:true});
   onScroll();
+  document.addEventListener('cm-lang', onScroll);
 
   document.querySelectorAll('a[href^="#"]').forEach(link=>{
     link.addEventListener('click', e=>{
@@ -822,7 +860,7 @@ function initCrt(){
 
   function updatePauseIcon(){
     pauseBtn.textContent = video.paused ? '▶' : '⏸';
-    pauseBtn.setAttribute('aria-label', video.paused ? 'Tocar' : 'Pausar');
+    pauseBtn.setAttribute('aria-label', attrText(video.paused ? 'Tocar' : 'Pausar'));
   }
 
   function powerOn(){

@@ -56,14 +56,14 @@ if(s==='off'||(s!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches)
 <!-- REGISTRO DE ACESSO -->
 <div id="boot">
   <div class="acard">
-    <div class="acard-band"><img class="dvicon-img" src="img/logo_eliseu.png" alt=""> ARQUIVO ELISEU.</div>
+    <div class="acard-band"><img class="dvicon-img" src="img/logo_eliseu.png" alt=""> <span data-i18n="boot.band">ARQUIVO ELISEU.</span></div>
     <div class="acard-body">
-      REGISTRO DE ACESSO<br>
-      VISITANTE Nº <b id="visId">----</b><br>
-      DATA: <b id="visDate">--/--/----</b><br>
-      SETOR: ACERVO GERAL
+      <span data-i18n="boot.reg">REGISTRO DE ACESSO</span><br>
+      <span data-i18n="boot.vis">VISITANTE Nº</span> <b id="visId">----</b><br>
+      <span data-i18n="boot.date">DATA:</span> <b id="visDate">--/--/----</b><br>
+      <span data-i18n="boot.sector">SETOR: ACERVO GERAL</span>
     </div>
-    <span class="bigstamp">Acesso autorizado</span>
+    <span class="bigstamp" data-i18n="boot.stamp">Acesso autorizado</span>
   </div>
 </div>
 
@@ -169,7 +169,7 @@ if(s==='off'||(s!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches)
 <!-- TARJA DO ACERVO -->
 <div class="tape"><div class="tape-track" id="tapeTrack"></div></div>
 
-<div class="gaffer" aria-hidden="true"><div class="gaffer-run"><span>EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span>DOCUMENTÁRIO</span><b>●</b><span>EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span>DOCUMENTÁRIO</span><b>●</b><span>EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span>DOCUMENTÁRIO</span><b>●</b><span>EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span>DOCUMENTÁRIO</span><b>●</b></div></div>
+<div class="gaffer" aria-hidden="true"><div class="gaffer-run"><span data-i18n="gaf.long">EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span data-i18n="gaf.doc">DOCUMENTÁRIO</span><b>●</b><span data-i18n="gaf.long">EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span data-i18n="gaf.doc">DOCUMENTÁRIO</span><b>●</b><span data-i18n="gaf.long">EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span data-i18n="gaf.doc">DOCUMENTÁRIO</span><b>●</b><span data-i18n="gaf.long">EDIÇÃO LONGA</span><b>●</b><span>SHORTS</span><b>●</b><span>MOTION</span><b>●</b><span>THUMBNAIL</span><b>●</b><span data-i18n="gaf.doc">DOCUMENTÁRIO</span><b>●</b></div></div>
 
 <!-- INVENTÁRIO - caixa de mídias (kraft) -->
 <section id="trabalhos" class="portfolio lazy-sec">
@@ -217,7 +217,7 @@ if(s==='off'||(s!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches)
   <div class="wf-wrap">
     <span class="idlabel wmp-tag" style="transform:rotate(-3deg)">
       <span class="idlabel-band">EL-0300</span>
-      <span class="idlabel-body">COMPARATIVO_01.mov · <span class="st exp" style="border:none;padding:0">EXPORTADO</span></span>
+      <span class="idlabel-body">COMPARATIVO_01.mov · <span class="st exp" style="border:none;padding:0" data-i18n="wf.st">EXPORTADO</span></span>
     </span>
     <button class="wmp-window" id="wfOpen" aria-label="Ampliar o comparativo">
       <img class="wmp-frame" src="img/windows%20media%20player.jpg" alt="Janela do Windows Media Player" loading="lazy">
@@ -402,7 +402,7 @@ if(s==='off'||(s!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches)
     </div>
     <div class="file">
       <span class="staple" style="top:-4px;left:50px;--tilt:-7deg"></span>
-      <div class="file-head"><span><b>DOC:</b> FICHA_DO_ACERVO.txt</span><span><b>ACESSO:</b> PÚBLICO</span></div>
+      <div class="file-head"><span><b>DOC:</b> FICHA_DO_ACERVO.txt</span><span data-i18n="about.access"><b>ACESSO:</b> PÚBLICO</span></div>
       <div class="file-fields">
         <div class="ffield"><span class="k" data-i18n="about.k1">Responsável</span><span class="v">Eliseu</span></div>
         <div class="ffield"><span class="k" data-i18n="about.k2">Especialidade</span><span class="v" data-i18n="about.v2">Narrativas e edição cinematográfica</span></div>
@@ -555,7 +555,7 @@ if(s==='off'||(s!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches)
 
         <div class="cs-idrow">
           <div class="idlabel cs-idlabel">
-            <div class="idlabel-band">PROJETO EL-CS · AMIN WAKE</div>
+            <div class="idlabel-band" data-i18n="cs.band">PROJETO EL-CS · AMIN WAKE</div>
             <div class="idlabel-body" data-i18n-html="cs.meta">CLIENTE: <b>Amin Wake</b> · ENTREGA: <b>2026</b> · FORMATO: <b>16:9</b></div>
           </div>
           <a class="stampink cs-full" href="https://www.youtube.com/watch?v=Bt28FbjuNAc" target="_blank" rel="noopener" style="--tilt:-3deg" data-i18n="cs.watchfull">Assistir completo →</a>
