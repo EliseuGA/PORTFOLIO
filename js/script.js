@@ -420,9 +420,9 @@ let currentLang = localStorage.getItem('cm-lang') || 'pt';
    e o cartão toca o original. */
 function lazyVideo(f, so){
   const n = f.replace(/\.mp4$/,'').replace(/ /g,'_');
-  return so
-    ? `<video muted loop controls playsinline class="lazy" preload="none"><source data-src="videos/${f}" type="video/mp4"></video>`
-    : `<video muted loop controls playsinline class="lazy" preload="none" poster="img/previa/${n}.webp"><source data-src="videos/previa/${n}.mp4" data-full="videos/${f}" type="video/mp4"></video>`;
+  const src = so ? `data-src="videos/${f}"`
+    : `poster="img/previa/${n}.webp" data-src="videos/previa/${n}.mp4" data-full="videos/${f}"`;
+  return `<video muted loop controls playsinline class="lazy" preload="none" ${src}></video>`;
 }
 /* k = chave de tradução do rótulo · vk = chave de tradução do valor (opcional) */
 function metaCell(k,v,vk){ return v ? `<span><i data-i18n="${k}"></i>: <b${vk?` data-i18n="${vk}"`:''}>${v}</b></span>` : ''; }
@@ -437,7 +437,7 @@ function renderArchive(){
     <div class="rec-featured" id="recFeatured">
       <div class="rf-tag"><span class="rf-band" data-i18n="port.fband">EL-DESTAQUE</span><span class="rf-fn">INTRO_DOCUMENTARIO_ANJ.mov</span><span class="rf-seal" data-i18n="port.featured">PEÇA CENTRAL DO ACERVO</span></div>
       <div class="rf-frame">
-        <video muted loop controls playsinline preload="none" id="rfVideo" poster="img/previa/destaque.webp"><source data-src="videos/introDocumentarioANJ_destaque.mp4" type="video/mp4"></video>
+        <video muted loop playsinline preload="none" id="rfVideo" poster="img/previa/destaque.webp"><source data-src="videos/introDocumentarioANJ_destaque.mp4" type="video/mp4"></video>
         <div class="vhs-fx" aria-hidden="true"></div>
         <div class="rf-cover" id="rfCover"><button class="rf-play" aria-label="Reproduzir"><span>▶</span></button><span class="rf-hint" data-i18n="port.featuredhint">produção própria · clique para assistir</span></div>
       </div>
@@ -912,26 +912,23 @@ function initCrt(){
 }
 
 /* ---------- LAZY VIDEO ---------- */
-/* carrega UM vídeo, e só quando ele entra na tela */
+/* carrega UM vídeo, e só quando ele entra na tela. Usa .src e não load():
+   o Chrome ignora preload="none" quando load() é chamado, e com as animações
+   desligadas nada deve baixar antes do play */
 function loadVideo(video){
-  const s = video.querySelector('source[data-src]');
-  if(!s || s.getAttribute('src')) return;
-  s.setAttribute('src', s.getAttribute('data-src'));
-  video.load();
+  if(!video.getAttribute('src')) video.src = video.dataset.src;
 }
 /* o cartão mostra uma prévia leve; ao ligar o som ou abrir em tela cheia,
    entra o arquivo original no mesmo ponto */
 function upgradeVideo(video){
-  const s = video.querySelector('source[data-full]');
-  if(!s) return;
+  const full = video.dataset.full;
+  if(!full) return;
+  delete video.dataset.full;
   const t = video.currentTime, playing = !video.paused;
-  s.setAttribute('src', s.getAttribute('data-full'));
-  s.removeAttribute('data-full');
-  video.load();
-  video.addEventListener('loadedmetadata', ()=>{
-    video.currentTime = t;
-    if(playing) video.play().catch(()=>{});
-  }, {once:true});
+  video.addEventListener('loadedmetadata', ()=>{ video.currentTime = t; }, {once:true});
+  video.preload = 'auto';
+  video.src = full;
+  if(playing) video.play().catch(()=>{});
 }
 function initFeatured(){
   const video = document.getElementById('rfVideo');
@@ -945,6 +942,7 @@ function initFeatured(){
     if(video.readyState===0) video.load();
     video.muted = false;
     video.play().catch(()=>{ video.muted=true; video.play().catch(()=>{}); });
+    video.controls = true;
     cover.classList.add('off');
     if(frame) frame.classList.add('playing');
   });
