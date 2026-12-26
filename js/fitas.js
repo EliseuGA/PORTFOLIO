@@ -9,7 +9,7 @@ Object.assign(translations.pt, {
   'fitas.convite':'PROTOCOLAR BRIEFING', 'fitas.board':'PRATELEIRA', 'nle.fitas':'FITAS',
   'fitas.video':'vídeo', 'fitas.videos':'vídeos',
   'cap.voltar':'voltar à prateleira', 'cap.voltarCurto':'fitas', 'cap.brief':'Protocolar briefing', 'cap.briefCurto':'Briefing',
-  'cap.autoral':'PROJETO AUTORAL', 'cap.pausar':'Pausar', 'cap.tocar':'Tocar', 'cap.trecho':'TRECHO DE', 'cap.inteiro':'Assistir inteiro',
+  'cap.autoral':'PROJETO AUTORAL', 'cap.pausar':'Pausar', 'cap.tocar':'Tocar', 'cap.trecho':'TRECHO DE', 'cap.semSom':'sem som', 'cap.flashes':'Este trecho tem flashes. Só toca se você der play.', 'cap.inteiro':'Assistir inteiro',
   'cap.naFita':'Também nesta fita', 'cap.nova':'abre em outra aba', 'cap.precisava':'O QUE PRECISAVA', 'cap.decidi':'O QUE DECIDI', 'cap.mudou':'O QUE MUDOU',
   'cap.papel':'MEU PAPEL', 'cap.tipo':'ESCOPO', 'cap.ano':'ANO', 'cap.link':'CANAL', 'cap.visitar':'Visitar', 'cap.proxima':'PRÓXIMA FITA',
   'cap.falta':'Falta escrever nesta fita:', 'cap.f.frase':'frase', 'cap.f.ficha':'ficha', 'cap.f.papel':'papel', 'cap.mov':'Acessibilidade e animações', 'cap.lang':'Switch to English'
@@ -21,7 +21,7 @@ Object.assign(translations.en, {
   'fitas.convite':'FILE A BRIEFING', 'fitas.board':'SHELF', 'nle.fitas':'TAPES',
   'fitas.video':'video', 'fitas.videos':'videos',
   'cap.voltar':'back to the shelf', 'cap.voltarCurto':'tapes', 'cap.brief':'File a briefing', 'cap.briefCurto':'Briefing',
-  'cap.autoral':'PERSONAL PROJECT', 'cap.pausar':'Pause', 'cap.tocar':'Play', 'cap.trecho':'CLIP FROM', 'cap.inteiro':'Watch in full',
+  'cap.autoral':'PERSONAL PROJECT', 'cap.pausar':'Pause', 'cap.tocar':'Play', 'cap.trecho':'CLIP FROM', 'cap.semSom':'no sound', 'cap.flashes':'This clip contains flashes. It only plays if you press play.', 'cap.inteiro':'Watch in full',
   'cap.naFita':'Also on this tape', 'cap.nova':'opens in a new tab', 'cap.precisava':'WHAT WAS NEEDED', 'cap.decidi':'WHAT I DECIDED', 'cap.mudou':'WHAT CHANGED',
   'cap.papel':'MY ROLE', 'cap.tipo':'SCOPE', 'cap.ano':'YEAR', 'cap.link':'CHANNEL', 'cap.visitar':'Visit', 'cap.proxima':'NEXT TAPE',
   'cap.falta':'Still to be written for this tape:', 'cap.f.frase':'phrase', 'cap.f.ficha':'project notes', 'cap.f.papel':'role', 'cap.mov':'Accessibility and motion', 'cap.lang':'Mudar para português'
@@ -41,11 +41,11 @@ Object.assign(translations.en, {
     for(const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     return (h % 1000) / 999 * 2 - 1;              /* -1 a 1 */
   }
-  /* texto preto ou creme sobre a cor do cliente, o que tiver mais contraste */
+  /* texto sobre a cor do cliente: tinta e creme do site; se nenhum chegar a 4,5:1, preto ou branco puro (um dos dois sempre chega) */
   function tinta(hex){
     const [r,g,b] = [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=> v<=.03928 ? v/12.92 : ((v+.055)/1.055)**2.4);
-    const L = .2126*r + .7152*g + .0722*b;
-    return (L+.05)/.0575 > .98/(L+.05) ? '#17130F' : '#FBF6EA';
+    const L = .2126*r + .7152*g + .0722*b + .05;
+    return L/.0565 >= 4.5 ? '#17130F' : .975/L >= 4.5 ? '#FBF6EA' : L/.05 > 1.05/L ? '#000000' : '#FFFFFF';
   }
   const texto = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -149,9 +149,10 @@ Object.assign(translations.en, {
     const origem = (c.pecas || []).find(p=>p.loop);
     const [w,h] = (f.proporcao || '16/9').split('/').map(Number);
     return `<div class="cap-tv${h>w?' cap-tv-alta':''}" style="--w:${w};--h2:${h}">
-      <video class="cap-filme" muted loop playsinline preload="none" width="${w*80}" height="${h*80}" poster="${texto(f.poster||'')}" aria-label="${texto(c.nome)}"></video>
+      ${f.flashes ? `<p class="cap-flashes" id="capFlashes">${tr('cap.flashes')}</p>` : ''}
+      <div class="cap-tela"><video class="cap-filme" muted loop playsinline preload="none" width="${w*80}" height="${h*80}" poster="${texto(f.poster||'')}" aria-label="${texto(`${tr('cap.trecho').toLowerCase()} ${origem ? origem.titulo : c.nome}, ${tr('cap.semSom')}`)}"></video></div>
       <div class="cap-tv-base">
-        <button type="button" class="cap-play" data-acao="play"></button>
+        <button type="button" class="cap-play" data-acao="play"${f.flashes ? ' aria-describedby="capFlashes"' : ''}></button>
         ${origem ? `<p class="cap-origem"><span>${tr('cap.trecho')}</span> <b>${texto(origem.titulo)}</b></p>${externo(linkDe(origem), tr('cap.inteiro'), 'cap-inteiro')}` : ''}
       </div></div>`;
   }
@@ -213,6 +214,7 @@ Object.assign(translations.en, {
   function botaoPlay(){
     const v = filme(), b = cap.querySelector('.cap-play');
     if(!v || !b) return;
+    v.parentNode.classList.toggle('parada', v.paused);
     b.innerHTML = v.paused ? '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg>' : '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0h3v10H1zM6 0h3v10H6z"/></svg>';
     b.append(tr(v.paused ? 'cap.tocar' : 'cap.pausar'));
   }
@@ -228,7 +230,7 @@ Object.assign(translations.en, {
     const v = filme();
     olho.disconnect();
     if(!v) return;
-    v.muted = true; v.src = c.filme.src; naTela = true; pausadoPelaPessoa = false;
+    v.muted = true; v.src = c.filme.src; naTela = true; pausadoPelaPessoa = !!c.filme.flashes;
     v.addEventListener('play', botaoPlay); v.addEventListener('pause', botaoPlay);
     olho.observe(v); botaoPlay(); acertarFilme();
   }
@@ -246,13 +248,13 @@ Object.assign(translations.en, {
   voo.className = 'voo'; voo.inert = true;
   document.body.appendChild(voo);
   const CURVA = 'cubic-bezier(.65,0,.35,1)', SAIDA = 'cubic-bezier(.2,.7,.2,1)';
-  let anims = [], timers = [], desfazer = [], ocupado = false, carregando = true;
+  let anims = [], timers = [], desfazer = [], ocupado = false, carregando = true, destino = null;
 
   function anima(el, quadros, op){ const a = el.animate(quadros, {fill:'both', ...op}); anims.push(a); return a; }
   const depois = (ms, f) => timers.push(setTimeout(f, ms));
   function esconder(el){ el.style.opacity = '0'; desfazer.push(()=> el.style.opacity = ''); }
   function fim(){
-    ocupado = false;
+    ocupado = false; destino = null;
     timers.forEach(clearTimeout); desfazer.forEach(f=>f()); anims.forEach(a=>a.cancel());
     timers = []; desfazer = []; anims = []; voo.textContent = '';
   }
@@ -289,7 +291,7 @@ Object.assign(translations.en, {
 
   /* inserir: a fita afunda, voa até o videocassete e a etiqueta sai de lá como título */
   function inserir(slug, li){
-    fim(); ocupado = true;
+    fim(); ocupado = true; destino = slug;
     const c = CLIENTES.find(x=>x.slug === slug), b = boca(li);
     if(c.filme && c.filme.poster) new Image().src = c.filme.poster;
     if(!b){
@@ -411,6 +413,15 @@ Object.assign(translations.en, {
   estante.addEventListener('pointerleave', ()=>{ if(laco || agora[0] || agora[1]) mirar(0,0); });
 
   /* ---- abrir, fechar, rotas ---- */
+  /* trava o resto da página. Custa caro num celular lento, por isso só depois que a transição assenta */
+  function prender(){
+    if(!aberto) return;
+    const soltos = [...document.body.children].filter(e=> e!==cap && e!==aviso && e!==voo && !e.inert && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(e.tagName));
+    soltos.forEach(e=> e.inert = true); presos.push(...soltos);
+  }
+  const assentar = () => { fim(); prender(); };
+  /* a linha do tempo e outras peças nascem depois do link direto */
+  new MutationObserver(()=>{ if(aberto && !ocupado) prender(); }).observe(document.body, {childList:true});
   function abrir(c, de){
     if(aberto === c) return;
     if(!(de && de.segue)) fim();
@@ -418,11 +429,10 @@ Object.assign(translations.en, {
     if(troca){ soltarVideos(); acender(); fantasma(mexe ? 180 : 150); }
     else {
       encerrarIntro();
-      presos = [...document.body.children].filter(e=> e!==cap && e!==aviso && e!==voo && !e.inert && !/^(SCRIPT|STYLE|NOSCRIPT)$/.test(e.tagName));
-      presos.forEach(e=> e.inert = true);
+      const barra = innerWidth - document.documentElement.clientWidth;   /* a barra de rolagem some sem empurrar a página */
+      if(barra > 0) document.body.style.paddingRight = barra + 'px';
       tocavam = [...document.querySelectorAll('video')].filter(v=>!v.paused);
       tocavam.forEach(v=>v.pause());
-      document.documentElement.style.setProperty('--barra', innerWidth - document.documentElement.clientWidth + 'px');
     }
     aberto = c;
     pintar(c);
@@ -432,13 +442,13 @@ Object.assign(translations.en, {
     ligarFilme(c);
     cap.querySelector('#capTitulo').focus({preventScroll:true});
     ocupado = true;
-    if(!mexe){ if(!troca) anima(cap, [{opacity:0},{opacity:1}], {duration:150}); return depois(150, fim); }
+    if(!mexe){ if(!troca) anima(cap, [{opacity:0},{opacity:1}], {duration:150}); prender(); return depois(150, assentar); }
     revelar();
     if(troca) [...cap.children].slice(1).forEach(b=>anima(b, [{opacity:0},{opacity:b.style.opacity || 1}], {duration:270, delay:180}));
     else if(!carregando) anima(cap, [{opacity:0},{opacity:1}], {duration:380});
     if(de){ if(de.li) esconder(de.li); voarEtiqueta(de); }
     else pousar();
-    depois(troca ? 460 : de ? de.ms : 420, fim);
+    depois(troca ? 460 : de ? de.ms : 420, assentar);
   }
   function fechar(semFoco){
     if(!aberto) return;
@@ -455,7 +465,7 @@ Object.assign(translations.en, {
     fantasma(voa ? 260 : 150);
     aberto = null; cap.hidden = true; ocupado = true;
     presos.forEach(e=> e.inert = false); presos = [];
-    document.documentElement.classList.remove('cap-aberto');
+    document.documentElement.classList.remove('cap-aberto'); document.body.style.paddingRight = '';
     document.title = tituloSite;
     if(motionOK()) tocavam.forEach(v=>v.play().catch(()=>{}));
     tocavam = [];
@@ -476,6 +486,7 @@ Object.assign(translations.en, {
     abrir(c, de || (li && naVista(centro(li)) ? origem(li) : null));
   }
   function empurrar(slug, de){
+    destino = null;
     const prof = aberto ? (history.state && history.state.prof ? history.state.prof + 1 : 0) : 1;
     history.pushState({prof}, '', '?fita=' + encodeURIComponent(slug));
     rota(de);
@@ -505,7 +516,7 @@ Object.assign(translations.en, {
   estante.addEventListener('click', clicouFita);
   cap.addEventListener('click', e=>{
     clicouFita(e);
-    const b = e.target.closest('[data-acao]');
+    const b = e.target.matches('.cap-filme') ? cap.querySelector('.cap-play') : e.target.closest('[data-acao]');
     if(!b) return;
     const acao = b.dataset.acao;
     if(acao === 'voltar') voltar();
@@ -529,12 +540,16 @@ Object.assign(translations.en, {
   });
   document.addEventListener('visibilitychange', ()=>{ if(aberto && (document.hidden || motionOK())) acertarFilme(); });
   document.addEventListener('cm-motion', e=>{
-    if(!e.detail){ fim(); encerrarIntro(); acender(); alvo = [0,0]; agora = [0,0]; estante.querySelectorAll('.prateleira').forEach(p=> p.style.transform = ''); }
+    if(!e.detail){
+      const slug = destino;              /* desligou com a fita no ar: abre sem o voo */
+      assentar(); encerrarIntro(); acender(); alvo = [0,0]; agora = [0,0]; estante.querySelectorAll('.prateleira').forEach(p=> p.style.transform = '');
+      if(slug) return empurrar(slug);
+    }
     if(aberto) acertarFilme();
   });
 
   function refazer(){
-    fim(); acender(); montar(); armarIntro();
+    assentar(); acender(); montar(); armarIntro();
     if(!aberto) return;
     const antigo = filme(), topo = cap.scrollTop, ativo = document.activeElement, foco = cap.contains(ativo) && (ativo.id ? '#'+ativo.id : ativo.dataset.acao && `[data-acao="${ativo.dataset.acao}"]`);
     pintar(aberto);

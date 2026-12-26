@@ -7,6 +7,7 @@
    a etiqueta PENDENTE.
 
    filme: o loop de destaque (mudo). Tocar com autoplay, muted, loop e playsinline.
+           flashes:true quando pisca mais de 3 vezes por segundo: abre parado, com aviso.
    pecas: os vídeos do cliente, até 4.
      yt      id do YouTube (link https://youtu.be/ID,
              miniatura https://img.youtube.com/vi/ID/hqdefault.jpg)
@@ -77,7 +78,7 @@ const CLIENTES = [
     tipo:{pt:'vídeos do canal', en:'channel videos'}, ano:2025,
     frase:{pt:'', en:''},
     ficha:{precisava:{pt:'',en:''}, decidi:{pt:'',en:''}, mudou:{pt:'',en:''}},
-    papel:[], filme:{src:'assets/clientes/von-gusto/loop.mp4', poster:'assets/clientes/von-gusto/poster.webp', proporcao:'16/9', bruto:null},
+    papel:[], filme:{src:'assets/clientes/von-gusto/loop.mp4', poster:'assets/clientes/von-gusto/poster.webp', proporcao:'16/9', bruto:null, flashes:true},
     pecas:[
       {src:'videos/editVonGusto.mp4', titulo:'editVonGusto', loop:true},
       {src:'videos/gustoCS2_1080x1920p_8mb.mp4', titulo:'gustoCS2'},

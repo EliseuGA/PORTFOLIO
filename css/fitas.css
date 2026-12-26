@@ -121,7 +121,6 @@
    CAPÍTULO: a fita aberta. Fundo escuro, a etiqueta como título
 ========================================================= */
 html.cap-aberto,html.cap-aberto body{overflow:hidden}
-html.cap-aberto body{padding-right:var(--barra,0)}   /* a barra de rolagem some sem empurrar a página */
 .cap{position:fixed;inset:0;z-index:1050;overflow-y:auto;overflow-x:hidden;background:var(--ink);color:var(--card);font-size:1rem}
 .cap[hidden]{display:none}
 .cap-fantasma{z-index:1055;pointer-events:none}
@@ -160,6 +159,10 @@ html.cap-aberto body{padding-right:var(--barra,0)}   /* a barra de rolagem some 
 .cap-play{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:112px;min-height:44px;padding:0 14px;background:#3b352f;border:1px solid #0c0a08!important;border-bottom-width:4px!important;border-radius:3px;font:700 .8rem/1 var(--mono);color:var(--card)}
 .cap-play:hover{background:#4a433b}
 .cap-play svg{width:11px;height:11px;fill:currentColor}
+.cap-tela{position:relative}
+.cap-filme{cursor:pointer}
+.cap-tela.parada::after{content:"";position:absolute;left:50%;top:50%;width:clamp(56px,7vw,92px);aspect-ratio:1;transform:translate(-50%,-50%);background:#17130F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath fill='%23FBF6EA' d='M11 8l12 7-12 7z'/%3E%3C/svg%3E") center/100%;border:2px solid var(--card);border-radius:6px;pointer-events:none}
+.cap-flashes{margin:0;padding:0 0 clamp(8px,1vw,14px);font:700 .8rem/1.4 var(--mono);color:var(--amber)}
 .cap-origem{flex:1;min-width:0;color:#c9bfae}
 .cap-origem b{color:var(--card)}
 .cap-inteiro,.cap-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--acento);text-decoration-thickness:3px;text-underline-offset:6px;font-weight:700;white-space:nowrap}
